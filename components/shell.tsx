@@ -32,9 +32,7 @@ export function PageTop({
         {site.name}
       </Link>
       <h1 className="max-w-[34rem] text-[1.75rem] leading-tight">{title}</h1>
-      {meta ? (
-        <p className="mt-3 text-[0.9375rem] text-ink-subtle">{meta}</p>
-      ) : null}
+      {meta ? <div className="text-[0.9375rem] text-ink-subtle">{meta}</div> : null}
       {lede ? <p className="mt-4 max-w-[34rem] text-ink-muted">{lede}</p> : null}
     </div>
   );

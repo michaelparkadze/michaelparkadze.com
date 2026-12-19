@@ -1,29 +1,33 @@
 ---
-title: Amplicy
-summary: I joined a security startup as its second engineer and left fourteen months later, when it was acquired.
+title: Three things I learned in eight months at Amplicy
+summary: What being the second engineer at a security startup teaches you, before an acquisition ends it.
 date: 2026-12-17
 ---
 
-I joined Amplicy in May 2021 as the second engineer. The product was external attack surface management: find everything an organisation has exposed to the internet, including the things nobody remembers putting there, then tell them what is wrong with it.
+I joined Amplicy as its second engineer. Eight months later Team Cymru acquired it, and the product was folded into [Pure Signal Orbit](https://www.team-cymru.com/press-releases/team-cymru-announces-pure-signal-tm-orbit-a-new-attack-surface-management-solution-to-transform-the-way-organizations-manage-digital-business-risk).
 
-## Being second
+The product was external attack surface management: find everything an organisation has exposed to the internet, including the things nobody remembers putting there, then tell them what is wrong with it.
 
-Second engineer is a specific job. There is no system yet, so there is nothing to maintain and nothing to learn. What there is instead is a long list of decisions that have not been made, and the knowledge that most of them will outlive you.
+## 1. Second engineer is a job about decisions, not code
 
-The ones I remember making:
+There is no system yet, so there is nothing to maintain and nothing to learn. What there is instead is a long list of decisions nobody has made, and the knowledge that most of them will outlive you.
 
-**Event-driven, not request and response.** Scanning is slow and bursty. One customer's estate takes minutes, another's takes hours, and both arrive at once. If the user-facing product waits on a scan, the product is as slow as the slowest scan. So the scanners emit events, and the product reads what has landed. The two sides never wait on each other.
+Two I still stand behind.
+
+**Event-driven, not request and response.** Scanning is slow and bursty. One customer's estate takes minutes, another's takes hours, and both arrive at once. If the user-facing product waits on a scan, the product is as slow as the slowest scan. So the scanners emit events and the product reads what has landed. Neither side waits on the other.
 
 **Microservices on AWS, run with Kubernetes and Docker.** The scanners and the application have nothing in common except the data between them. They fail differently, they scale differently, and they are written by different people on different days. Keeping them apart cost us some ceremony and bought us the ability to redeploy half the system without touching the other half.
 
-**Everything is a change over time.** An attack surface is not a list, it is a list that keeps changing, and the valuable part is the diff. A host that appeared yesterday is more interesting than a host that has been there for a year. Building for that from the start was cheaper than retrofitting it, and we would have had to retrofit it.
+## 2. Build for the change, not the list
 
-## What I would do the same
+An attack surface is not a list. It is a list that keeps changing, and the valuable part is the difference between today and yesterday. A host that appeared this morning is more interesting than a host that has been there a year.
 
-Pick the boring technology for the parts that have to stay up, and spend the novelty budget on the part that is actually novel. For us the novel part was the scanning and the inventory. Everything else was a normal web application, and it should have looked like one.
+Building for that from the start was cheaper than retrofitting it, and we would have had to retrofit it.
 
-## The end of it
+## 3. Spend the novelty budget where the novelty is
 
-Team Cymru acquired Amplicy in July 2022. I stayed, which is its own story.
+Pick the boring technology for the parts that have to stay up. For us the genuinely new part was the scanning and the inventory. Everything else was a normal web application, and it should have looked like one.
 
-[What came after](/notes/team-cymru).
+## What came next
+
+[Four years at Team Cymru](/notes/team-cymru), on the same product in a very different company.

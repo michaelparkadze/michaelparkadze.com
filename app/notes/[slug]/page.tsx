@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Byline } from "@/components/byline";
 import { PageTop, Shell } from "@/components/shell";
 import { formatDate, getNote, getNotes } from "@/lib/content";
 import { renderMdx } from "@/lib/mdx";
@@ -73,15 +74,21 @@ export default async function NotePage({ params }: Params) {
         <PageTop
           title={note.title}
           meta={
-            <>
-              <time dateTime={note.date}>{formatDate(note.date)}</time>
-              {note.updated ? (
+            <Byline
+              date={
                 <>
-                  {", updated "}
-                  <time dateTime={note.updated}>{formatDate(note.updated)}</time>
+                  <time dateTime={note.date}>{formatDate(note.date)}</time>
+                  {note.updated ? (
+                    <>
+                      {", updated "}
+                      <time dateTime={note.updated}>
+                        {formatDate(note.updated)}
+                      </time>
+                    </>
+                  ) : null}
                 </>
-              ) : null}
-            </>
+              }
+            />
           }
         />
         <div className="prose mt-10">{content}</div>

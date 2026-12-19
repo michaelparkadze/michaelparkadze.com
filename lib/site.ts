@@ -2,7 +2,7 @@ export const site = {
   name: "Michael Parkadze",
   url: "https://michaelparkadze.com",
   description:
-    "Full-stack engineer in Tel Aviv. Seven years building production software, most of it in cybersecurity. Notes, CV, and consulting.",
+    "Engineer and founder. Nine years building software, most of it security products. Notes, CV, and consulting.",
   email: "michael@parkadze.com",
   location: "Tel Aviv, Israel",
   links: {
