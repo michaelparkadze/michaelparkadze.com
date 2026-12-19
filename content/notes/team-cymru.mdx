@@ -1,0 +1,31 @@
+---
+title: Team Cymru
+summary: Four years on the same product, first as a senior engineer and then leading the team of six that owned it.
+date: 2026-12-18
+---
+
+Team Cymru acquired [Amplicy](/notes/amplicy) in July 2022. I came with it, and stayed until June 2025. The product was the same one I had helped start. The context around it was not.
+
+## What an acquisition does to a codebase
+
+A startup codebase is full of decisions that made sense when four people could hold all of them in their heads. Inside a larger company, that assumption breaks on the first day. Other teams need to depend on your service. Security review needs to read your infrastructure. A new engineer needs to run the thing locally before they lose interest.
+
+So the first two years were mostly about making the product legible to people who had not built it.
+
+**An API gateway for customers.** The product had been a web application with an API behind it. Some customers wanted the data, not the application. I led the build of a client-facing gateway: the API design, the documentation, the AWS infrastructure under it, and a small web console so you could try a call before writing code against it. The documentation and the console were not extras. An API nobody can try is an API nobody adopts.
+
+**pnpm workspaces.** The repository had grown the way repositories do. Moving it to pnpm workspaces cut build and deploy time by roughly half. That number is worth stating plainly, because it is the kind of work that is easy to defer forever: it ships no features, and then every feature after it ships faster.
+
+**MongoDB Atlas.** Moving database management there cut local setup time by over 70%. The real win was not the minutes. It was that a new engineer could get the product running on their first day instead of their third.
+
+## Leading the team
+
+In November 2023 I took over the team that owned the platform. Six people. Technical direction, delivery and timelines were mine.
+
+I hired most of that team. Not through a pipeline: through referrals and direct outreach, one person at a time. In a market where good engineers are not applying to anything, the job is to go and find them, and then to be worth saying yes to.
+
+The thing nobody tells you about leading a team on a product you built is that your instinct is now a liability. You know why every decision was made, which means you are the person least able to notice that the reasons have expired.
+
+## Leaving
+
+I left in June 2025 to start [Gridline](https://gridline.studio).

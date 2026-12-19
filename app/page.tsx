@@ -13,7 +13,9 @@ export default async function HomePage() {
       <div className="mt-6 max-w-[34rem] space-y-4 text-ink-muted">
         <p>
           I’m a software engineer in Tel Aviv. I’ve spent most of the
-          last seven years building security products.
+          last seven years building security products, first at{" "}
+          <Link href="/notes/amplicy">Amplicy</Link> and then at{" "}
+          <Link href="/notes/team-cymru">Team Cymru</Link>, which acquired us.
         </p>
         <p>
           Right now I’m building a security company with a co-founder, and
@@ -74,10 +76,13 @@ export default async function HomePage() {
 
       <Section label="Before">
         <p className="max-w-[34rem] text-ink-muted">
-          I was at Team Cymru from 2021 to 2025. I joined Amplicy as its second
-          engineer, stayed through the acquisition, and then led the team of six
-          that owned the product. Before that I worked on a blockchain payments
-          app. <Link href="/cv">Here is the full CV</Link>.
+          I joined <Link href="/notes/amplicy">Amplicy</Link> as its second
+          engineer in 2021 and built the foundation of the product.{" "}
+          <Link href="/notes/team-cymru">Team Cymru</Link> acquired it a year
+          later, and I stayed until 2025, first as a senior engineer and then
+          leading the team of six that owned the platform. Before all of that, a
+          blockchain payments app.{" "}
+          <Link href="/cv">Here is the full CV</Link>.
         </p>
       </Section>
 

@@ -1,0 +1,29 @@
+---
+title: Amplicy
+summary: I joined a security startup as its second engineer and left fourteen months later, when it was acquired.
+date: 2026-12-17
+---
+
+I joined Amplicy in May 2021 as the second engineer. The product was external attack surface management: find everything an organisation has exposed to the internet, including the things nobody remembers putting there, then tell them what is wrong with it.
+
+## Being second
+
+Second engineer is a specific job. There is no system yet, so there is nothing to maintain and nothing to learn. What there is instead is a long list of decisions that have not been made, and the knowledge that most of them will outlive you.
+
+The ones I remember making:
+
+**Event-driven, not request and response.** Scanning is slow and bursty. One customer's estate takes minutes, another's takes hours, and both arrive at once. If the user-facing product waits on a scan, the product is as slow as the slowest scan. So the scanners emit events, and the product reads what has landed. The two sides never wait on each other.
+
+**Microservices on AWS, run with Kubernetes and Docker.** The scanners and the application have nothing in common except the data between them. They fail differently, they scale differently, and they are written by different people on different days. Keeping them apart cost us some ceremony and bought us the ability to redeploy half the system without touching the other half.
+
+**Everything is a change over time.** An attack surface is not a list, it is a list that keeps changing, and the valuable part is the diff. A host that appeared yesterday is more interesting than a host that has been there for a year. Building for that from the start was cheaper than retrofitting it, and we would have had to retrofit it.
+
+## What I would do the same
+
+Pick the boring technology for the parts that have to stay up, and spend the novelty budget on the part that is actually novel. For us the novel part was the scanning and the inventory. Everything else was a normal web application, and it should have looked like one.
+
+## The end of it
+
+Team Cymru acquired Amplicy in July 2022. I stayed, which is its own story.
+
+[What came after](/notes/team-cymru).
