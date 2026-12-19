@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Row, Section, Shell } from "@/components/shell";
-import { formatDateShort, getNotes, yearOf } from "@/lib/content";
-import { site } from "@/lib/site";
+import { formatDateShort, getNotes, getPosts, yearOf } from "@/lib/content";
+import { covers, site } from "@/lib/site";
 
 export default async function HomePage() {
-  const notes = (await getNotes()).slice(0, 8);
+  const [posts, notes] = await Promise.all([getPosts(), getNotes()]);
 
   return (
     <Shell>
@@ -12,80 +12,94 @@ export default async function HomePage() {
 
       <div className="mt-6 max-w-[34rem] space-y-4 text-ink-muted">
         <p>
-          I&rsquo;m an engineer and founder. I work on engineering at a
-          cybersecurity startup I co-founded, still in stealth, and I run{" "}
-          <a href={site.links.gridline}>Gridline</a>, where we design and build
-          software for other people.
+          I&rsquo;m an engineer and founder. I work on engineering at a stealth
+          cybersecurity startup, and I run{" "}
+          <a href={site.links.gridline}>Gridline</a>.
         </p>
         <p>
-          Previously I worked at{" "}
-          <Link href="/notes/team-cymru">Team Cymru</Link>, where I led the team
-          that owned <a href={site.links.orbit}>Pure Signal Orbit</a>, their
-          attack surface management platform, and at{" "}
-          <Link href="/notes/amplicy">Amplicy</Link>, where I was the second
-          engineer until Team Cymru acquired us and folded the product into
-          Orbit. I&rsquo;ve been coding for nine years.
+          Previously I worked at <Link href="/blog/team-cymru">Team Cymru</Link>,
+          where I led the team that owned{" "}
+          <a href={site.links.orbit}>Orbit</a>, formerly{" "}
+          <Link href="/blog/amplicy">Amplicy</Link>. Nine years of writing
+          software, and a good chunk of it spent helping other people find their
+          way in.
         </p>
         <p>
-          What I care about most is making complicated systems easy to
-          understand and good to use. That is most of what I write about here.
-        </p>
-        <p>
-          I&rsquo;m married, deep into music, and still play more games than I
-          should.
+          Most of what I do comes down to making a complicated thing feel
+          obvious. I&rsquo;m married well above my level, a big music fan, and
+          almost certainly playing too many games.
         </p>
       </div>
 
-      <Section label="Consulting">
-        <p className="max-w-[34rem] text-ink-muted">
-          I take on a few projects a year. Usually product engineering, AWS
-          architecture, or helping a team get set up and hire.{" "}
-          <Link href="/consulting">Here is what that looks like</Link>.
-        </p>
-      </Section>
+      {posts.length > 0 ? (
+        <Section label="Blog">
+          <ul>
+            {posts.slice(0, 8).map((post) => (
+              <Row
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                title={post.title}
+                meta={`${formatDateShort(post.date)} ${yearOf(post.date)}`}
+                note={post.summary}
+              />
+            ))}
+          </ul>
+          {posts.length > 8 ? (
+            <p className="mt-5 text-[0.9375rem]">
+              <Link href="/blog">All posts</Link>
+            </p>
+          ) : null}
+        </Section>
+      ) : null}
 
-      <Section label="Writing">
-        {notes.length > 0 ? (
-          <>
-            <ul>
-              {notes.map((note) => (
-                <Row
-                  key={note.slug}
-                  href={`/notes/${note.slug}`}
-                  title={note.title}
-                  meta={`${formatDateShort(note.date)} ${yearOf(note.date)}`}
-                  note={note.summary}
-                />
-              ))}
-            </ul>
+      {notes.length > 0 ? (
+        <Section label="Notes">
+          <ul>
+            {notes.slice(0, 8).map((note) => (
+              <Row
+                key={note.slug}
+                href={`/notes/${note.slug}`}
+                title={note.title}
+                note={note.summary}
+              />
+            ))}
+          </ul>
+          {notes.length > 8 ? (
             <p className="mt-5 text-[0.9375rem]">
               <Link href="/notes">All notes</Link>
             </p>
-          </>
-        ) : (
-          <p className="max-w-[34rem] text-ink-muted">
-            Nothing published yet. <Link href="/feed.xml">The feed</Link> will
-            have it first.
-          </p>
-        )}
-      </Section>
+          ) : null}
+        </Section>
+      ) : null}
 
-      <Section label="Elsewhere">
-        <ul className="flex flex-wrap gap-x-5 gap-y-2">
-          <li>
-            <Link href="/cv">CV</Link>
-          </li>
+      <Section label="Connect">
+        <p className="max-w-[34rem] text-ink-muted">
+          Reach me at <a href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+        <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
           <li>
             <a href={site.links.github}>GitHub</a>
           </li>
           <li>
             <a href={site.links.linkedin}>LinkedIn</a>
           </li>
-          <li>
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </li>
         </ul>
       </Section>
+
+      {covers.length > 0 ? (
+        <Section label="Guitar">
+          <ul>
+            {covers.map((cover) => (
+              <Row
+                key={cover.href}
+                href={cover.href}
+                title={cover.title}
+                meta={cover.year}
+              />
+            ))}
+          </ul>
+        </Section>
+      ) : null}
     </Shell>
   );
 }

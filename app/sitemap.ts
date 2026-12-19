@@ -1,23 +1,26 @@
 import type { MetadataRoute } from "next";
-import { getNotes } from "@/lib/content";
+import { getNotes, getPosts } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const notes = await getNotes();
+  const [posts, notes] = await Promise.all([getPosts(), getNotes()]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: site.url, changeFrequency: "monthly", priority: 1 },
+    { url: `${site.url}/blog`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${site.url}/notes`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${site.url}/cv`, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${site.url}/consulting`, changeFrequency: "monthly", priority: 0.8 },
   ];
 
-  const noteRoutes: MetadataRoute.Sitemap = notes.map((note) => ({
-    url: `${site.url}/notes/${note.slug}`,
-    lastModified: new Date(note.updated ?? note.date),
-    changeFrequency: "yearly",
+  const entryRoutes: MetadataRoute.Sitemap = [
+    ...posts.map((post) => ({ base: "/blog", entry: post })),
+    ...notes.map((note) => ({ base: "/notes", entry: note })),
+  ].map(({ base, entry }) => ({
+    url: `${site.url}${base}/${entry.slug}`,
+    lastModified: new Date(entry.updated ?? entry.date),
+    changeFrequency: "yearly" as const,
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...noteRoutes];
+  return [...staticRoutes, ...entryRoutes];
 }

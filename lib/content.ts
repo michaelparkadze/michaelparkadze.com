@@ -4,7 +4,11 @@ import matter from "gray-matter";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
-export type Note = {
+/** The two kinds of writing on the site. Posts are dated and read in order;
+ * notes are evergreen and get revised in place. */
+export type Collection = "blog" | "notes";
+
+export type Entry = {
   slug: string;
   title: string;
   summary: string;
@@ -52,11 +56,11 @@ async function listMdxFiles(dir: string) {
   }
 }
 
-export async function getNotes(): Promise<Note[]> {
-  const dir = path.join(CONTENT_DIR, "notes");
+export async function getEntries(collection: Collection): Promise<Entry[]> {
+  const dir = path.join(CONTENT_DIR, collection);
   const files = await listMdxFiles(dir);
 
-  const notes = await Promise.all(
+  const entries = await Promise.all(
     files.map(async (filename) => {
       const { slug, data, body } = await readMdxFile(dir, filename);
       return {
@@ -68,19 +72,27 @@ export async function getNotes(): Promise<Note[]> {
         draft: Boolean(data.draft),
         tags: Array.isArray(data.tags) ? data.tags.map(String) : undefined,
         body,
-      } satisfies Note;
+      } satisfies Entry;
     }),
   );
 
-  return notes
-    .filter((note) => includeDrafts || !note.draft)
+  return entries
+    .filter((entry) => includeDrafts || !entry.draft)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export async function getNote(slug: string): Promise<Note | null> {
-  const notes = await getNotes();
-  return notes.find((note) => note.slug === slug) ?? null;
+export async function getEntry(
+  collection: Collection,
+  slug: string,
+): Promise<Entry | null> {
+  const entries = await getEntries(collection);
+  return entries.find((entry) => entry.slug === slug) ?? null;
 }
+
+export const getPosts = () => getEntries("blog");
+export const getPost = (slug: string) => getEntry("blog", slug);
+export const getNotes = () => getEntries("notes");
+export const getNote = (slug: string) => getEntry("notes", slug);
 
 export async function getPage(slug: string): Promise<Page | null> {
   const dir = path.join(CONTENT_DIR, "pages");

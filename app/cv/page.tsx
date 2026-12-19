@@ -30,8 +30,14 @@ export default async function CvPage() {
     <Shell>
       <PageTop title={page.title} lede={page.summary || undefined} />
       <div className="prose mt-10">{content}</div>
+      <p className="mt-16 text-[0.9375rem] print:hidden">
+        <a href="/michael-parkadze-cv.pdf" download>
+          Download as PDF
+        </a>
+      </p>
+
       {page.updated ? (
-        <p className="mt-16 text-[0.875rem] text-ink-subtle">
+        <p className="mt-6 text-[0.875rem] text-ink-subtle">
           Last updated <time dateTime={page.updated}>{formatDate(page.updated)}</time>.
         </p>
       ) : null}

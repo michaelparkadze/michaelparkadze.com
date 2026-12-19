@@ -1,6 +1,6 @@
 # michaelparkadze.com
 
-Personal site: notes, CV, and consulting. Next.js on the App Router, Tailwind v4,
+Personal site: a blog, notes, and a CV. Next.js on the App Router, Tailwind v4,
 Markdown content on disk, deployed on Vercel.
 
 ## Running it
@@ -11,52 +11,85 @@ pnpm dev     # http://localhost:3000
 pnpm build   # production build, must pass before pushing
 ```
 
-## Writing a note
+## The two collections
 
-Notes are MDX files in `content/notes`. The file name becomes the URL, so
-`content/notes/why-pnpm-workspaces.mdx` is served at `/notes/why-pnpm-workspaces`.
+Writing is split in two, and the difference is whether a piece is finished when
+it is published.
+
+| Directory       | URL      | What goes there                                                  |
+| --------------- | -------- | ---------------------------------------------------------------- |
+| `content/blog`  | `/blog`  | Dated pieces, written once and left alone. In the RSS feed.        |
+| `content/notes` | `/notes` | Evergreen pages kept up to date: what I use, what I think, lists.  |
+
+Both read through the same loader, so adding a file is the only step. The file
+name becomes the URL: `content/blog/why-pnpm-workspaces.mdx` is served at
+`/blog/why-pnpm-workspaces`.
 
 ```bash
-cp content/notes/_template.mdx content/notes/my-new-note.mdx
+cp content/blog/_template.mdx content/blog/my-new-post.mdx
 ```
 
-Front matter:
+Front matter, the same for both:
 
-| Field     | Required | Notes                                                        |
-| --------- | -------- | ------------------------------------------------------------ |
-| `title`   | yes      | Shown as the page heading and the `<title>`.                   |
-| `summary` | yes      | One sentence, used on the index, in RSS, and in search results. |
-| `date`    | yes      | `YYYY-MM-DD`. Sorts the index and sets the RSS date.           |
-| `updated` | no       | `YYYY-MM-DD`, shown under the title when present.              |
-| `draft`   | no       | `true` keeps it on localhost only.                             |
-| `tags`    | no       | A list. Stored but not yet surfaced in the design.             |
+| Field     | Required | Notes                                                           |
+| --------- | -------- | --------------------------------------------------------------- |
+| `title`   | yes      | Shown as the page heading and the `<title>`.                      |
+| `summary` | yes      | One sentence, used on the index, in RSS, and in search results.   |
+| `date`    | yes      | `YYYY-MM-DD`. Sorts the index and sets the RSS date.              |
+| `updated` | no       | `YYYY-MM-DD`. A note shows this instead of `date`.                |
+| `draft`   | no       | `true` keeps it on localhost only.                                |
+| `tags`    | no       | A list. Stored but not yet surfaced in the design.                |
 
 Files starting with `_` are ignored, which is why the template never appears.
 
-The index page, the RSS feed, and the sitemap all read the same directory, so a
-new file needs no other change. Push to `main` and Vercel rebuilds.
+The home page, the index pages, and the sitemap all read these directories. The
+RSS feed carries blog posts only: notes get revised in place, and republishing
+them on every edit would be noise in a reader.
 
-## Editing the CV and consulting pages
+A section on the home page renders only when it has something in it, so an empty
+`content/notes` leaves no empty heading behind.
 
-Both are Markdown too, in `content/pages`:
+## Editing the CV
 
-- `content/pages/cv.mdx`
-- `content/pages/consulting.mdx`
+`content/pages/cv.mdx`, same front matter minus `date` and `draft`. Bump
+`updated` when the content changes; the page prints it at the bottom.
 
-They use the same front matter minus `date` and `draft`. Bump `updated` when the
-content changes; the CV page prints it at the bottom.
+### Regenerating the PDF
+
+`/cv` has a print stylesheet, and `public/michael-parkadze-cv.pdf` is rendered
+from it. The PDF is a committed file, so it does not update itself: regenerate
+it whenever the CV changes.
+
+```bash
+pnpm build && pnpm start &          # serves on :3000
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+  --headless --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf="$PWD/public/michael-parkadze-cv.pdf" \
+  http://localhost:3000/cv
+```
+
+Cmd+P on `/cv` and "Save as PDF" gives the same result by hand.
+
+## Guitar covers
+
+The section at the foot of the home page reads `covers` in `lib/site.ts`. It is
+hidden while that array is empty.
 
 ## Layout of the code
 
 ```
-app/                 routes, one directory per page
-  og/route.tsx       social card images, /og?title=...
-  feed.xml/route.ts  RSS 2.0
-components/shell.tsx the single column, and the margin-label Section
-lib/content.ts       reads and sorts the Markdown
-lib/mdx.ts           Markdown to React, with code highlighting
-lib/site.ts          name, URL, email, outbound links
-app/globals.css      design tokens, base styles, prose styles
+app/                        routes, one directory per page
+  blog/, notes/             the two collections, same shape
+  og/route.tsx              social card images, /og?title=...
+  feed.xml/route.ts         RSS 2.0, blog posts only
+components/shell.tsx        the single column, PageTop, Section, Row
+components/entry-article.tsx one article page, shared by both collections
+lib/collections.ts          everything that differs between blog and notes
+lib/content.ts              reads and sorts the Markdown
+lib/entry-meta.ts           per-page titles, OG tags, canonical URLs
+lib/mdx.ts                  Markdown to React, with code highlighting
+lib/site.ts                 name, URL, email, outbound links, covers
+app/globals.css             design tokens, base styles, prose, print
 ```
 
 Light and dark follow the operating system through `prefers-color-scheme`.

@@ -1,4 +1,4 @@
-import { getNotes } from "@/lib/content";
+import { getPosts } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -13,12 +13,12 @@ function escapeXml(value: string) {
 }
 
 export async function GET() {
-  const notes = await getNotes();
-  const updated = notes[0]?.date ?? new Date().toISOString();
+  const posts = await getPosts();
+  const updated = posts[0]?.date ?? new Date().toISOString();
 
-  const items = notes
+  const items = posts
     .map((note) => {
-      const url = `${site.url}/notes/${note.slug}`;
+      const url = `${site.url}/blog/${note.slug}`;
       return `    <item>
       <title>${escapeXml(note.title)}</title>
       <link>${url}</link>

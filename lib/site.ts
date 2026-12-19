@@ -2,7 +2,7 @@ export const site = {
   name: "Michael Parkadze",
   url: "https://michaelparkadze.com",
   description:
-    "Engineer and founder. Nine years building software, most of it security products. Notes, CV, and consulting.",
+    "Engineer and founder. Nine years building software, most of it security products. Blog, notes, and CV.",
   email: "michael@parkadze.com",
   location: "Tel Aviv, Israel",
   links: {
@@ -16,7 +16,13 @@ export const site = {
 } as const;
 
 export const nav = [
+  { href: "/blog", label: "Blog" },
   { href: "/notes", label: "Notes" },
   { href: "/cv", label: "CV" },
-  { href: "/consulting", label: "Consulting" },
 ] as const;
+
+/**
+ * Guitar covers, newest first. The section on the home page renders only when
+ * this has something in it.
+ */
+export const covers: { href: string; title: string; year: string }[] = [];

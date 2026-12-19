@@ -262,3 +262,66 @@ code[data-theme*=" "] span {
     color: var(--shiki-dark);
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Print
+
+   The CV is the only page anyone prints, and the PDF in /public is generated
+   from this stylesheet. Ink on white, no interface, no link chrome.
+--------------------------------------------------------------------------- */
+
+@media print {
+  :root {
+    --paper: #ffffff;
+    --paper-sunk: #ffffff;
+    --ink: #000000;
+    --ink-muted: #333333;
+    --ink-subtle: #555555;
+    --rule: #cccccc;
+    --signal: #000000;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  footer,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .prose {
+    max-width: none;
+  }
+
+  .prose h2 {
+    margin-top: 1.6em;
+    margin-bottom: -0.6em;
+  }
+
+  .prose h3 {
+    margin-top: 1.1em;
+    margin-bottom: -0.7em;
+  }
+
+  /* Never strand a role heading at the foot of a page. */
+  .prose h2,
+  .prose h3 {
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  .prose li {
+    break-inside: avoid;
+  }
+}
