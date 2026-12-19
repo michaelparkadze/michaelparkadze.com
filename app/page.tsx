@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Row, Section, Shell } from "@/components/shell";
 import { formatDateShort, getNotes, getPosts, yearOf } from "@/lib/content";
-import { covers, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export default async function HomePage() {
   const [posts, notes] = await Promise.all([getPosts(), getNotes()]);
@@ -66,23 +66,13 @@ export default async function HomePage() {
         </Section>
       ) : null}
 
-      {covers.length > 0 ? (
-        <Section label="Music">
-          <p className="max-w-[34rem] text-ink-muted">
-            I play guitar. Two covers have made it as far as YouTube.
-          </p>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
-            {covers.map((cover) => (
-              <li key={cover.href}>
-                <a href={cover.href}>{cover.title}</a>{" "}
-                <span className="text-[0.875rem] text-ink-subtle">
-                  {cover.year}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ) : null}
+      <Section label="Music">
+        <p className="max-w-[34rem] text-ink-muted">
+          I play guitar. Two covers have made it as far as{" "}
+          <a href={site.links.youtube}>YouTube</a>.
+        </p>
+      </Section>
+
       <Section label="Connect">
         <p className="max-w-[34rem] text-ink-muted">
           Reach me at <a href={`mailto:${site.email}`}>{site.email}</a>.

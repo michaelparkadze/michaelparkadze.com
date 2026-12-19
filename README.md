@@ -70,10 +70,10 @@ pnpm build && pnpm start &          # serves on :3000
 
 Cmd+P on `/cv` and "Save as PDF" gives the same result by hand.
 
-## Guitar covers
+## Outbound links
 
-The section at the foot of the home page reads `covers` in `lib/site.ts`. It is
-hidden while that array is empty.
+Gridline, GitHub, LinkedIn, YouTube and the Orbit announcement all live in
+`links` in `lib/site.ts`. Nothing hardcodes a URL anywhere else.
 
 ## Layout of the code
 
@@ -88,7 +88,7 @@ lib/collections.ts          everything that differs between blog and notes
 lib/content.ts              reads and sorts the Markdown
 lib/entry-meta.ts           per-page titles, OG tags, canonical URLs
 lib/mdx.ts                  Markdown to React, with code highlighting
-lib/site.ts                 name, URL, email, outbound links, covers
+lib/site.ts                 name, URL, email, outbound links
 app/globals.css             design tokens, base styles, prose, print
 ```
 
