@@ -15,15 +15,21 @@ export default async function HomePage() {
           I&rsquo;m an engineer and founder in Tel Aviv. I&rsquo;m building a
           security company with a co-founder, and I run{" "}
           <a href={site.links.gridline}>Gridline</a>, where we design and build
-          software for other people. Previously, I was at{" "}
-          <Link href="/notes/team-cymru">Team Cymru</Link>, leading the team
-          that owned an attack surface management platform, and before that at{" "}
-          <Link href="/notes/amplicy">Amplicy</Link>, where I was the second
-          engineer until Team Cymru acquired it. I&rsquo;ve been building
-          software for seven years, most of it security products.
+          software for other people.
         </p>
         <p>
-          I write things down here, mostly about building and running software.
+          Previously I was at{" "}
+          <Link href="/notes/team-cymru">Team Cymru</Link>, where I led the team
+          that owned an attack surface management platform, and at{" "}
+          <Link href="/notes/amplicy">Amplicy</Link>, where I was the second
+          engineer until Team Cymru acquired it. Seven years of this so far,
+          most of it security products.
+        </p>
+        <p>
+          The part I care about is where a complicated system turns into
+          something a person can actually use. That is why Gridline does design
+          and engineering together instead of handing one to the other, and it
+          is most of what I end up writing about here.
         </p>
       </div>
 

@@ -7,13 +7,11 @@ export function Shell({ children }: { children: ReactNode }) {
   return <div className="mx-auto w-full max-w-[38rem] px-6">{children}</div>;
 }
 
-/**
- * Anything set in the left margin on wide screens: section labels, years, and
- * the link home. Below 1024px there is no margin to use, so it stacks above the
- * content instead.
- */
-const gutter =
-  "mb-3 text-[0.8125rem] font-normal tracking-normal text-ink-subtle lg:absolute lg:-left-44 lg:mb-0 lg:w-36 lg:pt-[0.3rem]";
+/** Section labels, years, and the link home. All of them sit above their
+ * content at every width, so the column has one left edge and nothing hangs
+ * off the side of it. */
+const label =
+  "mb-3 text-[0.8125rem] font-normal tracking-normal text-ink-subtle";
 
 /**
  * The top of a page other than the home page. The way back is a link in the
@@ -29,11 +27,8 @@ export function PageTop({
   meta?: ReactNode;
 }) {
   return (
-    <div className="relative">
-      <Link
-        href="/"
-        className={`${gutter} block hover:text-signal lg:pt-[0.55rem]`}
-      >
+    <div>
+      <Link href="/" className={`${label} block hover:text-signal`}>
         {site.name}
       </Link>
       <h1 className="max-w-[34rem] text-[1.75rem] leading-tight">{title}</h1>
@@ -46,7 +41,7 @@ export function PageTop({
 }
 
 export function Section({
-  label,
+  label: sectionLabel,
   id,
   children,
 }: {
@@ -55,8 +50,8 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className="relative mt-14 first:mt-0">
-      {label ? <h2 className={gutter}>{label}</h2> : null}
+    <section id={id} className="mt-14 first:mt-0">
+      {sectionLabel ? <h2 className={label}>{sectionLabel}</h2> : null}
       {children}
     </section>
   );
