@@ -10,6 +10,8 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/michaelparkadze/",
     gridline: "https://gridline.studio",
     source: "https://github.com/michaelparkadze/michaelparkadze.com",
+    orbit:
+      "https://www.team-cymru.com/press-releases/team-cymru-announces-pure-signal-tm-orbit-a-new-attack-surface-management-solution-to-transform-the-way-organizations-manage-digital-business-risk",
   },
 } as const;
 

@@ -20,7 +20,8 @@ export default async function HomePage() {
         <p>
           Previously I was at{" "}
           <Link href="/notes/team-cymru">Team Cymru</Link>, where I led the team
-          that owned an attack surface management platform, and at{" "}
+          that owned <a href={site.links.orbit}>Pure Signal Orbit</a>, their
+          attack surface management platform, and at{" "}
           <Link href="/notes/amplicy">Amplicy</Link>, where I was the second
           engineer until Team Cymru acquired it. Seven years of this so far,
           most of it security products.
