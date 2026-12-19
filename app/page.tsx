@@ -12,15 +12,15 @@ export default async function HomePage() {
 
       <div className="mt-6 max-w-[34rem] space-y-4 text-ink-muted">
         <p>
-          I’m a software engineer in Tel Aviv. I’ve spent most of the
-          last seven years building security products, first at{" "}
-          <Link href="/notes/amplicy">Amplicy</Link> and then at{" "}
-          <Link href="/notes/team-cymru">Team Cymru</Link>, which acquired us.
-        </p>
-        <p>
-          Right now I’m building a security company with a co-founder, and
-          I run <a href={site.links.gridline}>Gridline</a>, a small studio where
-          we design and build software for other people.
+          I’m an engineer and founder in Tel Aviv. I’m building a
+          security company with a co-founder, and I run{" "}
+          <a href={site.links.gridline}>Gridline</a>, where we design and build
+          software for other people. Previously, I was at{" "}
+          <Link href="/notes/team-cymru">Team Cymru</Link>, leading the team
+          that owned an attack surface management platform, and before that at{" "}
+          <Link href="/notes/amplicy">Amplicy</Link>, where I was the second
+          engineer until Team Cymru acquired it. I’ve been building
+          software for seven years, most of it security products.
         </p>
         <p>
           I write things down here, mostly about building and running software.
@@ -76,13 +76,8 @@ export default async function HomePage() {
 
       <Section label="Before">
         <p className="max-w-[34rem] text-ink-muted">
-          I joined <Link href="/notes/amplicy">Amplicy</Link> as its second
-          engineer in 2021 and built the foundation of the product.{" "}
-          <Link href="/notes/team-cymru">Team Cymru</Link> acquired it a year
-          later, and I stayed until 2025, first as a senior engineer and then
-          leading the team of six that owned the platform. Before all of that, a
-          blockchain payments app.{" "}
-          <Link href="/cv">Here is the full CV</Link>.
+          Before all of that, a blockchain payments app, where I led a team of
+          five. <Link href="/cv">Here is the full CV</Link>.
         </p>
       </Section>
 
