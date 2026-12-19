@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Shell } from "@/components/shell";
+import { PageTop, Shell } from "@/components/shell";
 import { formatDate, getNote, getNotes } from "@/lib/content";
 import { renderMdx } from "@/lib/mdx";
 import { site } from "@/lib/site";
@@ -70,21 +70,20 @@ export default async function NotePage({ params }: Params) {
       />
 
       <article>
-        <header>
-          <h1 className="max-w-[34rem] text-[1.75rem] leading-tight">
-            {note.title}
-          </h1>
-          <p className="mt-3 text-[0.9375rem] text-ink-subtle">
-            <time dateTime={note.date}>{formatDate(note.date)}</time>
-            {note.updated ? (
-              <>
-                {", updated "}
-                <time dateTime={note.updated}>{formatDate(note.updated)}</time>
-              </>
-            ) : null}
-          </p>
-        </header>
-
+        <PageTop
+          title={note.title}
+          meta={
+            <>
+              <time dateTime={note.date}>{formatDate(note.date)}</time>
+              {note.updated ? (
+                <>
+                  {", updated "}
+                  <time dateTime={note.updated}>{formatDate(note.updated)}</time>
+                </>
+              ) : null}
+            </>
+          }
+        />
         <div className="prose mt-10">{content}</div>
       </article>
 

@@ -40,8 +40,8 @@ export async function GET(request: Request) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#ffffff",
-          color: "#16181d",
+          backgroundColor: "#fbfaf7",
+          color: "#22201c",
           padding: "80px",
           fontFamily: font ? "Instrument Sans" : "sans-serif",
         }}
@@ -57,7 +57,7 @@ export async function GET(request: Request) {
         >
           {title}
         </div>
-        <div style={{ display: "flex", fontSize: 28, color: "#63686f" }}>
+        <div style={{ display: "flex", fontSize: 28, color: "#635f58" }}>
           {site.name}, michaelparkadze.com
         </div>
       </div>

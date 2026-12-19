@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Shell } from "@/components/shell";
+import { PageTop, Shell } from "@/components/shell";
 import { getPage } from "@/lib/content";
 import { renderMdx } from "@/lib/mdx";
 import { site } from "@/lib/site";
@@ -30,13 +30,8 @@ export default async function ConsultingPage() {
 
   return (
     <Shell>
-      <h1 className="text-[1.75rem] leading-tight">{page.title}</h1>
-      {page.summary ? (
-        <p className="mt-4 max-w-[34rem] text-ink-muted">{page.summary}</p>
-      ) : null}
-
+      <PageTop title={page.title} lede={page.summary || undefined} />
       <div className="prose mt-10">{content}</div>
-
       <p className="mt-16">
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>

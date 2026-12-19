@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Section, Shell } from "@/components/shell";
+import { PageTop, Row, Section, Shell } from "@/components/shell";
 import { formatDateShort, getNotes, yearOf } from "@/lib/content";
 import { site } from "@/lib/site";
 
+const description =
+  "Notes on building and running software: TypeScript, Node, AWS, security products, and running a team.";
+
 export const metadata: Metadata = {
   title: "Notes",
-  description:
-    "Notes on building and running production software: TypeScript, Node, AWS, security platforms, and leading engineering teams.",
+  description,
   alternates: { canonical: "/notes" },
   openGraph: {
     title: `Notes — ${site.name}`,
-    description:
-      "Notes on building and running production software: TypeScript, Node, AWS, security platforms, and leading engineering teams.",
+    description,
     url: "/notes",
     images: [{ url: "/og?title=Notes", width: 1200, height: 630, alt: "Notes" }],
   },
@@ -24,13 +25,10 @@ export default async function NotesPage() {
 
   return (
     <Shell>
-      <h1 className="text-[1.75rem] leading-tight">Notes</h1>
-      <p className="mt-4 max-w-[34rem] text-ink-muted">
-        What I have learned building production software, written down so it is
-        useful to someone other than me. Mostly TypeScript, Node, AWS, security
-        platforms, and the work of running a team.{" "}
-        <Link href="/feed.xml">RSS</Link>.
-      </p>
+      <PageTop
+        title="Notes"
+        lede="What I have learned building software, written down so it is useful to someone other than me."
+      />
 
       {notes.length === 0 ? (
         <p className="mt-12 max-w-[34rem] text-ink-muted">
@@ -39,31 +37,26 @@ export default async function NotesPage() {
       ) : (
         years.map((year) => (
           <Section key={year} label={year}>
-            <ul className="space-y-5">
+            <ul>
               {notes
                 .filter((note) => yearOf(note.date) === year)
                 .map((note) => (
-                  <li key={note.slug}>
-                    <p>
-                      <Link href={`/notes/${note.slug}`}>{note.title}</Link>{" "}
-                      <span className="whitespace-nowrap text-ink-subtle">
-                        {formatDateShort(note.date)}
-                      </span>
-                      {note.draft ? (
-                        <span className="ml-2 text-ink-subtle">draft</span>
-                      ) : null}
-                    </p>
-                    {note.summary ? (
-                      <p className="mt-1 max-w-[34rem] text-ink-muted">
-                        {note.summary}
-                      </p>
-                    ) : null}
-                  </li>
+                  <Row
+                    key={note.slug}
+                    href={`/notes/${note.slug}`}
+                    title={note.title}
+                    meta={`${formatDateShort(note.date)}${note.draft ? ", draft" : ""}`}
+                    note={note.summary}
+                  />
                 ))}
             </ul>
           </Section>
         ))
       )}
+
+      <p className="mt-14 text-[0.9375rem]">
+        <Link href="/feed.xml">Subscribe by RSS</Link>
+      </p>
     </Shell>
   );
 }

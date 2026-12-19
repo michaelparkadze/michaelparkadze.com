@@ -1,107 +1,91 @@
 import Link from "next/link";
-import { Section, Shell } from "@/components/shell";
-import { getNotes, formatDateShort, yearOf } from "@/lib/content";
+import { Row, Section, Shell } from "@/components/shell";
+import { formatDateShort, getNotes, yearOf } from "@/lib/content";
 import { site } from "@/lib/site";
-
-const now = [
-  {
-    name: "Gridline",
-    href: site.links.gridline,
-    role: "founder",
-    years: "2025 to now",
-    note: "A design and engineering studio that takes products from a blank page to production, with no handoff between design and engineering.",
-  },
-  {
-    name: "A security company",
-    role: "co-founder and VP Engineering",
-    years: "2026 to now",
-    note: "Early stage, and not announced yet. Happy to talk about it directly.",
-  },
-];
 
 export default async function HomePage() {
   const notes = (await getNotes()).slice(0, 4);
 
   return (
     <Shell>
-      <h1 className="text-[2.125rem] leading-[1.15] sm:text-[2.5rem]">
-        Michael Parkadze
-      </h1>
+      <h1 className="text-[1.0625rem] font-medium">{site.name}</h1>
 
-      <p className="mt-5 max-w-[34rem] text-ink-muted">
-        Full-stack engineer in Tel Aviv. Seven years building production
-        software, most of it in cybersecurity: second engineer on an external
-        attack surface management platform, through its acquisition, and then
-        lead of the team that owned it.
-      </p>
+      <div className="mt-6 max-w-[34rem] space-y-4 text-ink-muted">
+        <p>
+          I’m a software engineer in Tel Aviv. I’ve spent most of the
+          last seven years building security products.
+        </p>
+        <p>
+          Right now I’m building a security company with a co-founder, and
+          I run <a href={site.links.gridline}>Gridline</a>, a small studio where
+          we design and build software for other people.
+        </p>
+        <p>
+          I write things down here, mostly about building and running software.
+        </p>
+      </div>
 
       <Section label="Now">
-        <ul className="space-y-6">
-          {now.map((item) => (
-            <li key={item.name}>
-              <p>
-                {item.href ? (
-                  <a href={item.href}>{item.name}</a>
-                ) : (
-                  <span>{item.name}</span>
-                )}
-                , {item.role}.{" "}
-                <span className="text-ink-subtle">{item.years}</span>
-              </p>
-              <p className="mt-1 max-w-[34rem] text-ink-muted">{item.note}</p>
-            </li>
-          ))}
+        <ul className="space-y-5">
+          <li>
+            <p>
+              <a href={site.links.gridline}>Gridline</a>
+            </p>
+            <p className="mt-1 max-w-[34rem] text-ink-muted">
+              I founded it in 2025. We design and build software end to end, so
+              nothing gets lost handing it from one to the other.
+            </p>
+          </li>
+          <li>
+            <p>A security company</p>
+            <p className="mt-1 max-w-[34rem] text-ink-muted">
+              I co-founded it in 2026 and run engineering. It’s early and
+              not announced yet, so it has no name here. Ask me directly.
+            </p>
+          </li>
         </ul>
       </Section>
 
       <Section label="Writing">
         {notes.length > 0 ? (
           <>
-            <ul className="space-y-4">
+            <ul>
               {notes.map((note) => (
-                <li key={note.slug}>
-                  <p>
-                    <Link href={`/notes/${note.slug}`}>{note.title}</Link>{" "}
-                    <span className="whitespace-nowrap text-ink-subtle">
-                      {formatDateShort(note.date)} {yearOf(note.date)}
-                    </span>
-                  </p>
-                  {note.summary ? (
-                    <p className="mt-1 max-w-[34rem] text-ink-muted">
-                      {note.summary}
-                    </p>
-                  ) : null}
-                </li>
+                <Row
+                  key={note.slug}
+                  href={`/notes/${note.slug}`}
+                  title={note.title}
+                  meta={`${formatDateShort(note.date)} ${yearOf(note.date)}`}
+                  note={note.summary}
+                />
               ))}
             </ul>
-            <p className="mt-6">
+            <p className="mt-5 text-[0.9375rem]">
               <Link href="/notes">All notes</Link>
             </p>
           </>
         ) : (
           <p className="max-w-[34rem] text-ink-muted">
-            Notes on building and running software are going up here shortly.{" "}
-            <Link href="/feed.xml">Subscribe by RSS</Link> if you want them as
-            they land.
+            Nothing published yet. <Link href="/feed.xml">The feed</Link> will
+            have it first.
           </p>
         )}
       </Section>
 
       <Section label="Before">
         <p className="max-w-[34rem] text-ink-muted">
-          Team Cymru, which acquired Amplicy, from 2021 to 2025: second engineer
-          on the product, then senior full-stack engineer, then lead of the team
-          of six that owned the platform after the acquisition. Before that, a
-          blockchain payments startup. The{" "}
-          <Link href="/cv">full CV is here</Link>.
+          I was at Team Cymru from 2021 to 2025. I joined Amplicy as its second
+          engineer, stayed through the acquisition, and then led the team of six
+          that owned the product. Before that I worked on a blockchain payments
+          app. <Link href="/cv">Here is the full CV</Link>.
         </p>
       </Section>
 
-      <Section label="Work with me">
+      <Section label="Consulting">
         <p className="max-w-[34rem] text-ink-muted">
-          I take on a small number of consulting engagements a year, usually
-          product engineering, AWS architecture, or setting up and leading a
-          team. <Link href="/consulting">What that looks like</Link>.
+          I take on a few projects a year. Usually product engineering, AWS
+          architecture, or helping a team get set up and hire.{" "}
+          <Link href="/consulting">Here is what that looks like</Link>.
         </p>
       </Section>
 
@@ -114,7 +98,7 @@ export default async function HomePage() {
             <a href={site.links.linkedin}>LinkedIn</a>
           </li>
           <li>
-            <a href={`mailto:${site.email}`}>Email</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
           </li>
         </ul>
       </Section>

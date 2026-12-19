@@ -3,32 +3,32 @@
 /* ---------------------------------------------------------------------------
    Tokens
 
-   Two tonal families and one interactive colour. Nothing here is decorative:
-   colour appears only where it carries meaning, which on this site means links,
-   focus and selection. Everything else is set in the ink/paper ramp.
+   A warm paper and a warm ink, with one cool interactive colour. Nothing here
+   is decorative: colour appears only where it carries meaning, which on this
+   site means links, focus and selection. Everything else is set in the ramp.
 --------------------------------------------------------------------------- */
 
 :root {
-  --paper: #ffffff;
-  --paper-sunk: #f5f6f7;
-  --ink: #16181d;
-  --ink-muted: #63686f;
-  --ink-subtle: #8a8f97;
-  --rule: #e6e8ea;
+  --paper: #fbfaf7;
+  --paper-sunk: #f2f0eb;
+  --ink: #22201c;
+  --ink-muted: #635f58;
+  --ink-subtle: #7e7971;
+  --rule: #e4e0d9;
   --signal: #1f4fd8;
-  --signal-sunk: #e8edfc;
+  --signal-sunk: #e9edfb;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0b0d10;
-    --paper-sunk: #14171b;
-    --ink: #e9eaec;
-    --ink-muted: #9ba1a9;
-    --ink-subtle: #747a83;
-    --rule: #23262b;
-    --signal: #8aa9ff;
-    --signal-sunk: #151b2c;
+    --paper: #181612;
+    --paper-sunk: #201e19;
+    --ink: #ece8e0;
+    --ink-muted: #a39d93;
+    --ink-subtle: #857f74;
+    --rule: #2c2922;
+    --signal: #8fa9ff;
+    --signal-sunk: #1c1f2e;
   }
 }
 
