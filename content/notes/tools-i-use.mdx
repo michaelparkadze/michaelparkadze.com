@@ -1,72 +1,49 @@
 ---
 title: Tools I use
-summary: The software I reach for by default, and what each one had to beat to get there.
+summary: What is actually open on my machine on a working day.
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
-Everything here is something I use most weeks, not something I tried once and
-liked the idea of. Where a choice cost me something, I have said so.
+A plain list, kept current. No affiliate links, no setup I aspire to.
 
-## Writing code
+## Editor and agents
 
-**TypeScript, strict.** I have stopped treating the strict flags as something to
-turn on later. Later means a migration, and a migration means a week nobody
-budgeted for. The cost of strict is paid a line at a time while you write, which
-is the only schedule that ever works.
+- **Cursor.** My editor.
+- **Claude Code.** The agent I actually work with, in the terminal.
+- **Hex.** Dictation, running locally on the machine.
 
-**pnpm, in workspaces.** The reason is not disk space, it is that workspaces make
-the dependency graph something you declare rather than something you discover.
-Moving a monorepo onto pnpm workspaces at Team Cymru cut build and deploy time
-by roughly half, and the bigger win was that a broken package stopped being a
-mystery.
+## Terminal
 
-**Vite.** For anything that is not a Next.js app. The dev server starts before I
-have finished looking away from the terminal, and that changes how often I am
-willing to try something.
+- **iTerm2.** Terminal.
+- **zsh**, with oh-my-zsh.
+- **Raycast.** Launcher, clipboard history, snippets.
 
-## Shipping to the web
+## Building
 
-**Next.js, App Router.** Server components removed a category of work I used to
-do without noticing: shuttling data to the client so the client could render it.
-Most pages I write now never ship a line of JavaScript. This site does not.
+- **TypeScript.** Strict, everywhere.
+- **Next.js.** App Router, for anything on the web.
+- **Tailwind.** Styles next to the markup, so deleting a component deletes its CSS.
+- **Base UI.** Unstyled, accessible components to build on.
+- **pnpm.** Workspaces, for anything with more than one package.
+- **Vercel.** Push a branch, get a URL.
 
-**Tailwind.** The honest argument for it is not speed, it is that the styles live
-next to the markup, so deleting a component deletes its CSS. Every other approach
-I have used leaves orphans behind.
+## Data and infrastructure
 
-**Vercel.** Push to a branch, get a URL. I have built the alternative twice and
-both times it was a project rather than a decision.
+- **MongoDB**, usually on Atlas, with Compass for looking around.
+- **AWS.** Not because it is pleasant, because the answer always exists somewhere.
+- **Docker.** One artefact that runs the same everywhere.
 
-## Data
+## Design
 
-**MongoDB, on Atlas.** The database matters less than who runs it. Moving database
-management to Atlas at Team Cymru cut local setup time by over 70%, which is
-another way of saying a new engineer stopped losing their first two days to
-something that taught them nothing.
-
-## Infrastructure
-
-**AWS.** Not because it is pleasant. Because when something fails at two in the
-morning, the answer already exists somewhere, written by someone who hit it
-first.
-
-**Docker.** One artefact that runs the same in every environment is worth the
-overhead of building it.
-
-**Kubernetes, later than you want it.** I built event-driven microservices on
-Kubernetes as the second engineer at a startup, and some of that complexity
-arrived before the product had earned it. The question to ask is not whether you
-will need orchestration, it is whether you need it this quarter.
+- **Figma.** Design, and the handoff when there is one.
 
 ## Mobile
 
-**Swift, native.** For the iOS app we built at Gridline, the cross-platform
-version would have shipped sooner and then spent the rest of its life apologising
-for the parts that felt wrong. Native cost more up front and nothing after.
+- **Xcode** and **Swift**, for native iOS.
 
-## What I am not recommending
+## Keeping track
 
-Anything in this list is a default, not a conclusion. The useful part of a tools
-list is not the names, it is the reason each one is there, because the reason is
-what tells you when to pick something else.
+- **Linear.** Issues and planning.
+- **1Password.** Passwords and secrets.
+- **GitHub.** Code, reviews, CI.

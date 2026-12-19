@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Covers } from "@/components/covers";
 import { Row, Section, Shell } from "@/components/shell";
 import { formatDateShort, getNotes, getPosts, yearOf } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -67,10 +68,11 @@ export default async function HomePage() {
       ) : null}
 
       <Section label="Music">
-        <p className="max-w-[34rem] text-ink-muted">
-          I play guitar. Two covers have made it as far as{" "}
+        <p className="mb-4 max-w-[34rem] text-ink-muted">
+          I play guitar. Two of them made it as far as{" "}
           <a href={site.links.youtube}>YouTube</a>.
         </p>
+        <Covers />
       </Section>
 
       <Section label="Connect">

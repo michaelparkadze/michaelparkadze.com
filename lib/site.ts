@@ -16,3 +16,12 @@ export const site = {
   },
 } as const;
 
+/**
+ * Guitar covers, newest first. Embedded through youtube-nocookie, which sets no
+ * tracking cookie until somebody presses play.
+ */
+export const covers = [
+  { id: "85u0vMO068U", artist: "Halestorm", song: "I Miss The Misery" },
+  { id: "namvGjCUGjc", artist: "Linkin Park", song: "Given Up" },
+] as const;
+
