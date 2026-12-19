@@ -1,0 +1,124 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import matter from "gray-matter";
+
+const CONTENT_DIR = path.join(process.cwd(), "content");
+
+export type Note = {
+  slug: string;
+  title: string;
+  summary: string;
+  /** ISO date, YYYY-MM-DD. */
+  date: string;
+  updated?: string;
+  draft?: boolean;
+  tags?: string[];
+  body: string;
+};
+
+export type Page = {
+  slug: string;
+  title: string;
+  summary: string;
+  updated?: string;
+  body: string;
+};
+
+/** Drafts are visible while writing locally and never published. */
+const includeDrafts = process.env.NODE_ENV !== "production";
+
+/**
+ * YAML parses an unquoted `date: 2026-12-19` into a Date, not a string, so every
+ * front-matter date is normalised back to YYYY-MM-DD before anything slices it.
+ */
+function toIsoDate(value: unknown): string {
+  if (!value) return "";
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  return String(value).slice(0, 10);
+}
+
+async function readMdxFile(dir: string, filename: string) {
+  const raw = await fs.readFile(path.join(dir, filename), "utf8");
+  const { data, content } = matter(raw);
+  return { slug: filename.replace(/\.mdx?$/, ""), data, body: content };
+}
+
+async function listMdxFiles(dir: string) {
+  try {
+    const entries = await fs.readdir(dir);
+    return entries.filter((name) => /\.mdx?$/.test(name) && !name.startsWith("_"));
+  } catch {
+    return [];
+  }
+}
+
+export async function getNotes(): Promise<Note[]> {
+  const dir = path.join(CONTENT_DIR, "notes");
+  const files = await listMdxFiles(dir);
+
+  const notes = await Promise.all(
+    files.map(async (filename) => {
+      const { slug, data, body } = await readMdxFile(dir, filename);
+      return {
+        slug,
+        title: String(data.title ?? slug),
+        summary: String(data.summary ?? ""),
+        date: toIsoDate(data.date),
+        updated: data.updated ? toIsoDate(data.updated) : undefined,
+        draft: Boolean(data.draft),
+        tags: Array.isArray(data.tags) ? data.tags.map(String) : undefined,
+        body,
+      } satisfies Note;
+    }),
+  );
+
+  return notes
+    .filter((note) => includeDrafts || !note.draft)
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export async function getNote(slug: string): Promise<Note | null> {
+  const notes = await getNotes();
+  return notes.find((note) => note.slug === slug) ?? null;
+}
+
+export async function getPage(slug: string): Promise<Page | null> {
+  const dir = path.join(CONTENT_DIR, "pages");
+  try {
+    const { data, body } = await readMdxFile(dir, `${slug}.mdx`);
+    return {
+      slug,
+      title: String(data.title ?? slug),
+      summary: String(data.summary ?? ""),
+      updated: data.updated ? toIsoDate(data.updated) : undefined,
+      body,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** 2 December 2026 */
+export function formatDate(date: string) {
+  if (!date) return "";
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(date));
+}
+
+/** 2 Dec */
+export function formatDateShort(date: string) {
+  if (!date) return "";
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(date));
+}
+
+export function yearOf(date: string) {
+  return date.slice(0, 4);
+}

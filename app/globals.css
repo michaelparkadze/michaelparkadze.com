@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Tokens
+
+   Two tonal families and one interactive colour. Nothing here is decorative:
+   colour appears only where it carries meaning, which on this site means links,
+   focus and selection. Everything else is set in the ink/paper ramp.
+--------------------------------------------------------------------------- */
+
+:root {
+  --paper: #ffffff;
+  --paper-sunk: #f5f6f7;
+  --ink: #16181d;
+  --ink-muted: #63686f;
+  --ink-subtle: #8a8f97;
+  --rule: #e6e8ea;
+  --signal: #1f4fd8;
+  --signal-sunk: #e8edfc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0b0d10;
+    --paper-sunk: #14171b;
+    --ink: #e9eaec;
+    --ink-muted: #9ba1a9;
+    --ink-subtle: #747a83;
+    --rule: #23262b;
+    --signal: #8aa9ff;
+    --signal-sunk: #151b2c;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --color-signal-sunk: var(--signal-sunk);
+
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headings carry weight through size and tracking, not through boldness. */
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    /* Derived from the text colour so underlines stay visible in both schemes. */
+    text-decoration-color: color-mix(in oklab, currentColor 32%, transparent);
+    text-underline-offset: 0.2em;
+    transition:
+      color 120ms ease,
+      text-decoration-color 120ms ease;
+  }
+
+  a:hover {
+    color: var(--signal);
+    text-decoration-color: currentColor;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--signal-sunk);
+    color: var(--ink);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.875em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Long-form prose
+
+   Written by hand rather than with a typography plugin, so the vertical rhythm
+   stays on one scale and the measure stays under 70 characters.
+--------------------------------------------------------------------------- */
+
+@layer components {
+  .prose {
+    max-width: 34rem;
+  }
+
+  .prose > * + * {
+    margin-top: 1.25em;
+  }
+
+  .prose h2 {
+    margin-top: 2.5em;
+    margin-bottom: -0.5em;
+    font-size: 1.3125rem;
+    line-height: 1.3;
+  }
+
+  .prose h3 {
+    margin-top: 2em;
+    margin-bottom: -0.65em;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  /* The line directly under a role heading is its dates and location, which
+     should sit behind the employer, not in front of it. */
+  .prose h3 + p {
+    color: var(--ink-muted);
+  }
+
+  .prose ul,
+  .prose ol {
+    padding-left: 1.25rem;
+  }
+
+  .prose ul {
+    list-style-type: disc;
+  }
+
+  .prose ol {
+    list-style-type: decimal;
+  }
+
+  .prose li::marker {
+    color: var(--ink-subtle);
+  }
+
+  .prose li + li {
+    margin-top: 0.4em;
+  }
+
+  .prose blockquote {
+    border-left: 2px solid var(--rule);
+    padding-left: 1rem;
+    color: var(--ink-muted);
+  }
+
+  .prose hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin-block: 2.5em;
+  }
+
+  .prose :not(pre) > code {
+    background-color: var(--paper-sunk);
+    border-radius: 3px;
+    padding: 0.15em 0.35em;
+  }
+
+  .prose pre {
+    background-color: var(--paper-sunk);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+    line-height: 1.55;
+    /* Code is the one element allowed to break the measure. */
+    max-width: 40rem;
+  }
+
+  .prose pre code {
+    display: grid;
+    background: none;
+    padding: 0;
+  }
+
+  .prose img {
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+  }
+
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+
+  .prose th {
+    text-align: left;
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.4rem;
+  }
+
+  .prose td {
+    border-bottom: 1px solid var(--rule);
+    padding-block: 0.5rem;
+    vertical-align: top;
+  }
+
+  /* Headings deep-linked from the table of contents should not sit under the
+     top of the viewport. */
+  .prose :where(h2, h3)[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+/* Shiki, via rehype-pretty-code, emits both themes; pick one per colour scheme. */
+[data-rehype-pretty-code-figure] pre {
+  background-color: var(--paper-sunk) !important;
+}
+
+code[data-theme*=" "] span {
+  color: var(--shiki-light);
+}
+
+@media (prefers-color-scheme: dark) {
+  code[data-theme*=" "] span {
+    color: var(--shiki-dark);
+  }
+}

@@ -1,0 +1,57 @@
+---
+title: How this site is built
+summary: A personal site in Next.js with notes as Markdown files on disk, deployed on Vercel. No database, no content service, and nothing to maintain between posts.
+date: 2026-12-19
+tags: [next.js, markdown]
+---
+
+This site exists so that what I have learned is easier to get at than it is in my
+head. The build is deliberately small: the only thing I want to spend time on
+here is writing, so everything else had to be something I never think about
+again.
+
+## The shape of it
+
+Next.js on the App Router, deployed on Vercel. Every page is static. There is no
+database, no content service, and no admin interface, because a personal site
+with a handful of notes a year does not need any of that, and each one would be
+a thing to keep alive.
+
+Notes are Markdown files in `content/notes`. A new note is a new file, and the
+index page, the RSS feed, and the sitemap pick it up on the next build.
+
+## Writing a note
+
+Each file starts with front matter, which is the only structure the site needs:
+
+```mdx
+---
+title: How this site is built
+summary: One sentence that shows up on the index page and in search results.
+date: 2026-12-19
+tags: [next.js, markdown]
+---
+
+The note itself, in Markdown.
+```
+
+Setting `draft: true` keeps a note visible while I work on it locally and out of
+anything that gets published. That matters more than it sounds like it does: the
+alternative is drafts living somewhere else, and drafts that live somewhere else
+do not get finished.
+
+## The design
+
+One column, one left edge, and section labels out in the margin rather than in
+the way of the text. Colour appears only where it means something: links, focus
+rings, and text selection. Light and dark follow the operating system, with no
+toggle and no JavaScript involved in the decision.
+
+The measure is held under seventy characters, which is the one typographic
+choice here that readers will feel without being able to name.
+
+## What it costs
+
+Nothing, at this size. Static pages on Vercel's free tier, a domain, and a
+build that takes a few seconds. The useful part is that adding a note is one
+file and one commit, which is a low enough bar that it actually happens.
