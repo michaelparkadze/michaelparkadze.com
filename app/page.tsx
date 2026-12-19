@@ -31,6 +31,20 @@ export default async function HomePage() {
         </p>
       </div>
 
+      {notes.length > 0 ? (
+        <Section label="Notes">
+          {/* Named by subject, so the list reads as a set of topics rather than
+            * a set of articles. No dates: a note is current or it is rewritten. */}
+          <ul className="columns-1 gap-x-10 sm:columns-2">
+            {notes.map((note) => (
+              <li key={note.slug} className="mb-2 break-inside-avoid">
+                <Link href={`/notes/${note.slug}`}>{note.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
       {posts.length > 0 ? (
         <Section label="Blog">
           <ul>
@@ -52,26 +66,23 @@ export default async function HomePage() {
         </Section>
       ) : null}
 
-      {notes.length > 0 ? (
-        <Section label="Notes">
-          <ul>
-            {notes.slice(0, 8).map((note) => (
-              <Row
-                key={note.slug}
-                href={`/notes/${note.slug}`}
-                title={note.title}
-                note={note.summary}
-              />
+      {covers.length > 0 ? (
+        <Section label="Music">
+          <p className="max-w-[34rem] text-ink-muted">
+            I play guitar. Two covers have made it as far as YouTube.
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+            {covers.map((cover) => (
+              <li key={cover.href}>
+                <a href={cover.href}>{cover.title}</a>{" "}
+                <span className="text-[0.875rem] text-ink-subtle">
+                  {cover.year}
+                </span>
+              </li>
             ))}
           </ul>
-          {notes.length > 8 ? (
-            <p className="mt-5 text-[0.9375rem]">
-              <Link href="/notes">All notes</Link>
-            </p>
-          ) : null}
         </Section>
       ) : null}
-
       <Section label="Connect">
         <p className="max-w-[34rem] text-ink-muted">
           Reach me at <a href={`mailto:${site.email}`}>{site.email}</a>.
@@ -86,20 +97,6 @@ export default async function HomePage() {
         </ul>
       </Section>
 
-      {covers.length > 0 ? (
-        <Section label="Guitar">
-          <ul>
-            {covers.map((cover) => (
-              <Row
-                key={cover.href}
-                href={cover.href}
-                title={cover.title}
-                meta={cover.year}
-              />
-            ))}
-          </ul>
-        </Section>
-      ) : null}
     </Shell>
   );
 }
