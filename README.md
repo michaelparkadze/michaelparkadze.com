@@ -60,11 +60,11 @@ Drop the files in `public/images/<post-slug>/`, then put a gallery in the MDX:
 ```
 
 Each picture is a print: a cream card with a handwritten caption underneath, the
-cards leaning alternately left and right. The strip scrolls sideways and breaks
-out of the text column.
-
-Square crops look best, because every picture is covered into a square frame, so
-a tall photograph loses its top and bottom.
+cards leaning alternately left and right. The strip breaks out of the text
+column to the full width of the window, so a few prints sit in a centred row
+with no scrollbar and start scrolling sideways only once they no longer fit.
+Clicking one opens it whole, over the page: there it is shown uncropped, and
+arrow keys or the side buttons move between pictures. Escape closes it.
 
 `caption` is the handwriting on the print and is read by everyone; `alt`
 describes the picture for anyone who cannot see it. They do different jobs, so

@@ -299,11 +299,58 @@
       radial-gradient(at 40% 40%, rgba(101, 67, 33, 0.05) 0%, transparent 30%);
   }
 
-  /* The scrollbar is furniture, not a feature: tint it to the page so it
-     does not read as a bright bar across a dark background. */
+  /* The strip breaks out of the text column to the full width of the window,
+     so a few prints sit in a row instead of being sliced by the column edge.
+     body has overflow-x: clip, which absorbs the scrollbar's width. */
+  /* Lets .polaroid-strip run the full width of the window without adding a
+     horizontal scrollbar to the page. Deliberately on main and not on body:
+     on body it would also catch the photo viewer, which is fixed to the
+     window, and shift it down the height of the page's top padding. */
+  main {
+    overflow-x: clip;
+  }
+
   .polaroid-strip {
+    position: relative;
+    left: 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    margin-block: 2rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    /* Matches the row's padding, so a snapped card keeps its margin instead
+       of sitting flush against the edge with its leaning corner clipped. */
+    scroll-padding-inline: 1.5rem;
+    /* The scrollbar is furniture, not a feature: tint it to the page so it
+       does not read as a bright bar across a dark background. */
     scrollbar-width: thin;
     scrollbar-color: var(--rule) transparent;
+  }
+
+  /* width: max-content with auto margins centres the row while it fits and
+     falls back to a plain left-to-right scroll once it does not. Centring
+     with justify-content instead would make the first card unreachable
+     when the row overflows. */
+  /* Scoped through .polaroid-strip so the padding outranks the .not-prose
+     list reset further down, which would otherwise strip it and leave the
+     first card flush against the clipped edge. */
+  .polaroid-strip .polaroid-row {
+    display: flex;
+    /* max-content, with no max-width to fight it: a max-width would cap the
+       row at the scroller and push the first card out of reach. */
+    width: max-content;
+    margin-inline: auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .polaroid-item {
+    flex-shrink: 0;
+    /* start, not center: centre snapping can leave the first and last cards
+       impossible to bring fully into view. */
+    scroll-snap-align: start;
   }
 
   .polaroid-window {
