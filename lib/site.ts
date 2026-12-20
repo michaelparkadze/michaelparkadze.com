@@ -11,6 +11,7 @@ export const site = {
     gridline: "https://gridline.studio",
     source: "https://github.com/michaelparkadze/michaelparkadze.com",
     youtube: "https://www.youtube.com/@michaelparkadze",
+    steam: "https://steamcommunity.com/profiles/76561199694769716/",
     orbit:
       "https://www.team-cymru.com/press-releases/team-cymru-announces-pure-signal-tm-orbit-a-new-attack-surface-management-solution-to-transform-the-way-organizations-manage-digital-business-risk",
   },

@@ -28,7 +28,8 @@ export default async function HomePage() {
         <p>
           Most of what I do comes down to making a complicated thing feel
           obvious. I&rsquo;m married well above my level, a big music fan, and
-          almost certainly playing too many games.
+          almost certainly{" "}
+          <a href={site.links.steam}>playing too many games</a>.
         </p>
       </div>
 
@@ -85,6 +86,9 @@ export default async function HomePage() {
           </li>
           <li>
             <a href={site.links.linkedin}>LinkedIn</a>
+          </li>
+          <li>
+            <a href={site.links.steam}>Steam</a>
           </li>
         </ul>
       </Section>

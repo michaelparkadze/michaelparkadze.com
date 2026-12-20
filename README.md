@@ -49,6 +49,23 @@ them on every edit would be noise in a reader.
 A section on the home page renders only when it has something in it, so an empty
 `content/notes` leaves no empty heading behind.
 
+## Photographs in a post
+
+Drop the files in `public/images/<post-slug>/`, then put a gallery in the MDX:
+
+```mdx
+<Photos>
+  <Photo src="/images/team-cymru/offsite.jpg" alt="The team at an offsite" caption="Offsite, 2024" />
+  <Photo />
+</Photos>
+```
+
+The strip scrolls sideways and breaks out of the text column. Square crops look
+best: every picture is covered into a square frame, so a tall photograph loses
+its top and bottom. A `<Photo />` with no `src` renders an empty frame, which is
+how the galleries sit today while they wait for pictures. Delete the empty ones,
+or the whole `<Photos>` block, to remove them.
+
 ## Editing the CV
 
 `content/pages/cv.mdx`, same front matter minus `date` and `draft`. Bump

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentPropsWithoutRef } from "react";
+import { Photo, Photos } from "./photos";
 
 /**
  * Internal links go through next/link so navigation stays client side.
@@ -31,4 +32,6 @@ function Anchor({ href = "", children, ...rest }: ComponentPropsWithoutRef<"a">)
 
 export const mdxComponents = {
   a: Anchor,
+  Photos,
+  Photo,
 };
