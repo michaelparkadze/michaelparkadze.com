@@ -20,6 +20,16 @@
 }
 
 @media (prefers-color-scheme: dark) {
+  .polaroid {
+    border-color: #3a3f4a;
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
   :root {
     --paper: #181612;
     --paper-sunk: #201e19;
@@ -44,6 +54,7 @@
 
   --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-hand: var(--font-caveat), ui-rounded, cursive;
 }
 
 /* ---------------------------------------------------------------------------
@@ -242,6 +253,105 @@
   .not-prose img {
     border: 0;
     border-radius: 0;
+  }
+
+  /* ---------------------------------------------------------------------
+     Photo polaroids
+
+     A print stays paper coloured in the dark, so the card itself does not
+     follow the colour scheme. Only the border and the shadow do.
+  --------------------------------------------------------------------- */
+
+  .polaroid {
+    position: relative;
+    padding: 12px 12px 48px;
+    background-image: linear-gradient(
+      135deg,
+      #f8f6f0 0%,
+      #faf7f1 50%,
+      #ffffff 100%
+    );
+    border: 1px solid #e3e4e8;
+    border-radius: 2px 1px 3px 2px;
+    box-shadow:
+      0 4px 8px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    transition: box-shadow 300ms ease;
+  }
+
+  .polaroid:hover {
+    box-shadow:
+      0 10px 20px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  /* Faint stains in the paper, on the card margin rather than the picture. */
+  .polaroid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(at 20% 80%, rgba(139, 118, 76, 0.1) 0%, transparent 50%),
+      radial-gradient(at 80% 20%, rgba(160, 130, 98, 0.08) 0%, transparent 40%),
+      radial-gradient(at 40% 40%, rgba(101, 67, 33, 0.05) 0%, transparent 30%);
+  }
+
+  /* The scrollbar is furniture, not a feature: tint it to the page so it
+     does not read as a bright bar across a dark background. */
+  .polaroid-strip {
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+  }
+
+  .polaroid-window {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Film grain. */
+  .polaroid-window::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.3;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.15) 1px, transparent 0),
+      radial-gradient(circle at 2px 2px, rgba(0, 0, 0, 0.1) 1px, transparent 0);
+    background-size: 3px 3px, 4px 4px;
+  }
+
+  /* Vignette. */
+  .polaroid-window::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: radial-gradient(transparent 60%, rgba(0, 0, 0, 0.1) 100%);
+  }
+
+  .polaroid-caption {
+    font-family: var(--font-hand);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    color: #52525b;
+    opacity: 0.8;
+  }
+
+  /* Cards lean alternately, the way a handful of prints lands on a table. */
+  .polaroid-item:nth-child(odd) {
+    rotate: -2deg;
+  }
+
+  .polaroid-item:nth-child(even) {
+    rotate: 2deg;
   }
 
   .prose table {

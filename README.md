@@ -56,15 +56,24 @@ Drop the files in `public/images/<post-slug>/`, then put a gallery in the MDX:
 ```mdx
 <Photos>
   <Photo src="/images/team-cymru/offsite.jpg" alt="The team at an offsite" caption="Offsite, 2024" />
-  <Photo />
 </Photos>
 ```
 
-The strip scrolls sideways and breaks out of the text column. Square crops look
-best: every picture is covered into a square frame, so a tall photograph loses
-its top and bottom. A `<Photo />` with no `src` renders an empty frame, which is
-how the galleries sit today while they wait for pictures. Delete the empty ones,
-or the whole `<Photos>` block, to remove them.
+Each picture is a print: a cream card with a handwritten caption underneath, the
+cards leaning alternately left and right. The strip scrolls sideways and breaks
+out of the text column.
+
+Square crops look best, because every picture is covered into a square frame, so
+a tall photograph loses its top and bottom.
+
+`caption` is the handwriting on the print and is read by everyone; `alt`
+describes the picture for anyone who cannot see it. They do different jobs, so
+write both. A `<Photo />` with no `src` renders an empty frame, which is how a
+gallery can wait for its pictures without the page looking broken.
+
+The galleries currently point at `public/images/placeholder/`, which holds seven
+stock photographs standing in until the real ones arrive. Delete that directory
+once the posts use their own pictures.
 
 ## Editing the CV
 

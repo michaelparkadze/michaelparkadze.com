@@ -4,3 +4,6 @@ part of the public URL.
 
 Square crops look best: the gallery renders every picture in a square frame and
 covers it, so a tall photograph loses its top and bottom.
+
+`placeholder/` holds stock photographs standing in until the real ones arrive.
+Delete it once the posts use their own pictures.
