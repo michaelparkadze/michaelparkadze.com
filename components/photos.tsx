@@ -11,7 +11,22 @@ import {
   type ReactNode,
 } from "react";
 
-type PhotoProps = { src?: string; alt?: string; caption?: string };
+type PhotoProps = {
+  src?: string;
+  alt?: string;
+  caption?: string;
+  /**
+   * Which part of a tall or wide photograph to keep when it is cropped into
+   * the square frame. Centre by default; "top" saves heads in a tall shot.
+   */
+  focus?: "top" | "center" | "bottom";
+};
+
+const focusClass = {
+  top: "object-top",
+  center: "object-center",
+  bottom: "object-bottom",
+} as const;
 
 /**
  * A handful of photographs, as prints dropped on a table: they lean
@@ -88,7 +103,7 @@ function PolaroidCard({
   photo: PhotoProps;
   onOpen?: () => void;
 }) {
-  const { src, alt = "", caption } = photo;
+  const { src, alt = "", caption, focus = "center" } = photo;
 
   const card = (
     <div className="polaroid">
@@ -99,13 +114,13 @@ function PolaroidCard({
             alt={alt}
             width={360}
             height={360}
-            className="h-full w-full object-cover"
+            className={`h-full w-full object-cover ${focusClass[focus]}`}
           />
         ) : null}
       </div>
 
       {caption ? (
-        <div className="absolute inset-x-3 bottom-2 flex h-8 items-center justify-center">
+        <div className="absolute inset-x-3 bottom-2 flex min-h-8 items-center justify-center">
           <span className="polaroid-caption">{caption}</span>
         </div>
       ) : null}

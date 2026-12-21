@@ -71,9 +71,8 @@ describes the picture for anyone who cannot see it. They do different jobs, so
 write both. A `<Photo />` with no `src` renders an empty frame, which is how a
 gallery can wait for its pictures without the page looking broken.
 
-The galleries currently point at `public/images/placeholder/`, which holds seven
-stock photographs standing in until the real ones arrive. Delete that directory
-once the posts use their own pictures.
+A tall photograph loses its top and bottom to the square frame, which can take
+somebody's head off. `focus="top"` (or `"bottom"`) keeps that end instead.
 
 ## Editing the CV
 
