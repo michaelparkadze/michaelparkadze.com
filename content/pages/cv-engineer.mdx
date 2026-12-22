@@ -1,0 +1,63 @@
+---
+title: CV — engineering
+summary: Nine years building software, most of it security products. A public API, event-driven services on AWS, and the infrastructure under about thirty of them.
+updated: 2026-12-22
+---
+
+## Experience
+
+### Gridline
+
+Founder and engineer. July 2025 to now. Tel Aviv, remote.
+
+- I design and build the work end to end: the interface, the frontend, the services behind it, the infrastructure and the release.
+- Built a real-estate investment platform for investors and agents: a monorepo holding a Next.js web application, a native iOS client in Swift, and the TypeScript packages both of them share, running on AWS.
+
+### Team Cymru, which acquired Amplicy
+
+Software Engineering Team Lead. November 2023 to June 2025. Tel Aviv, remote.
+
+- I led the team that owned [Pure Signal Orbit](https://www.team-cymru.com/press-releases/team-cymru-announces-pure-signal-tm-orbit-a-new-attack-surface-management-solution-to-transform-the-way-organizations-manage-digital-business-risk), Team Cymru's external attack surface management platform. Architecture across roughly thirty services, the hard parts of the codebase and the production incidents stayed mine, and I stayed in the designs and the pull requests the whole time.
+- The team reached fifteen people and I hired most of it myself, through referrals and direct outreach rather than a pipeline.
+
+### Team Cymru
+
+Senior Full Stack Engineer. November 2021 to November 2023. Ramat Gan, hybrid.
+
+- **Public API.** I led the build of the client-facing API that opened the product to enterprise customers: the resource design, per-customer keys, throttling, versioning, the written documentation, and a web console for trying calls against a live key. I split the codebase so the application, the public API and the back office each had their own way in to the same services.
+- **Deployment.** I took deployment of around thirty microservices from forty-five minutes to under ten, moving the repository onto pnpm workspaces and reworking the pipeline around what had actually changed.
+- **Developer environment.** A new engineer needed a local MongoDB, a VPN, a login, two-factor and fifteen to thirty minutes. I replaced it with a single command, moving database management to MongoDB Atlas on an instance QA could share.
+- **Observability.** I moved logging off self-hosted Elasticsearch to Logz.io and put alerting behind PagerDuty, so a failure woke somebody instead of being reported by a customer.
+- **Environments.** I stood up a staging environment so sales could demo the product without anybody holding their breath over production.
+- **Back office.** My team lead and I built the internal back office before anyone asked for it. It became daily infrastructure for support, QA and sales.
+- **Interface.** I took over the product's interface when our designer left: the design system and every screen in it, on React, Redux and SCSS.
+
+### Amplicy
+
+Full Stack Engineer. May 2021 to November 2021. Tel Aviv and Ramat Gan.
+
+- I was the second engineer at a six-person company building external attack surface management: find everything an organisation has exposed to the internet, then tell them what is wrong with it. Event-driven microservices on AWS, packaged with Docker and run on Kubernetes.
+- I rebuilt the company's marketing site over a weekend, unasked, because what we were about to show the world did not match what we were building.
+- I stayed through the acquisition by Team Cymru, which folded the product into Pure Signal Orbit.
+
+### A blockchain payments startup
+
+Full Stack Engineer. February 2019 to March 2021. Tel Aviv.
+
+- I led a team of five building a decentralised payments app.
+
+## Stack
+
+- **Languages:** TypeScript, JavaScript, Python, Swift
+- **Frontend:** React, Next.js, Redux, Angular, Tailwind, SCSS, design systems
+- **Backend:** Node.js, Express, event-driven microservices, public APIs for third parties
+- **Data:** MongoDB, MongoDB Atlas
+- **Infrastructure:** AWS, Kubernetes, Docker, CI/CD pipelines, pnpm monorepos, Vite, Git
+- **Operations:** Logz.io, PagerDuty, staging and release environments, on-call
+- **Practice:** estimation, code review, interviewing and hiring, technical documentation
+- **Domain:** external attack surface management, security products
+- **Certified:** Recognized Scrum Master I (3Back, 2022), Ultimate AWS Certified Cloud Practitioner (Udemy, 2023), Claude Code 101 (Anthropic, 2026)
+
+## Elsewhere
+
+[GitHub](https://github.com/michaelparkadze), [LinkedIn](https://www.linkedin.com/in/michaelparkadze/), and [Gridline](https://gridline.studio).
