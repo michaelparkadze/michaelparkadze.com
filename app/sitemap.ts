@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getNotes, getPosts } from "@/lib/content";
+import { cvVariantList } from "@/lib/cv";
 import { site } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -9,7 +10,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: site.url, changeFrequency: "monthly", priority: 1 },
     { url: `${site.url}/blog`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${site.url}/notes`, changeFrequency: "weekly", priority: 0.8 },
-    { url: `${site.url}/cv`, changeFrequency: "monthly", priority: 0.8 },
+    ...cvVariantList.map((variant) => ({
+      url: `${site.url}${variant.path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 
   const entryRoutes: MetadataRoute.Sitemap = [

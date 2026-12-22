@@ -79,26 +79,55 @@ fifth off each end, which loses whoever is standing at the edge of a group.
 `wide` renders that print in a 16:9 frame instead, at roughly twice the
 width, and the strip still fits a phone.
 
-## Editing the CV
+## The CV, in two cuts
 
-`content/pages/cv.mdx`, same front matter minus `date` and `draft`. Bump
-`updated` when the content changes; the page prints it at the bottom.
+The same nine years, written twice, because a hiring manager reading for a lead
+and one reading for a senior engineer are looking for opposite evidence in the
+same history.
 
-### Regenerating the PDF
+| File                            | URL            | Written for                                                      |
+| ------------------------------- | -------------- | ---------------------------------------------------------------- |
+| `content/pages/cv.mdx`          | `/cv`          | Leadership. Team, hiring, delivery, how I lead. Light on tools.    |
+| `content/pages/cv-engineer.mdx` | `/cv/engineer` | Senior engineer. What was built, what it ran on, the numbers.      |
 
-`/cv` has a print stylesheet, and `public/michael-parkadze-cv.pdf` is rendered
-from it. The PDF is a committed file, so it does not update itself: regenerate
-it whenever the CV changes.
+Front matter is a page's: `title`, `summary`, `updated`, no `date` and no
+`draft`. Bump `updated` when the content changes; the page prints it at the
+bottom. Both render through `components/cv-page.tsx`, and everything that
+differs between them — route, PDF, tab title, the sentence linking across to the
+other cut — lives in `lib/cv.ts`. Adding a third cut is a row in `cvVariants`, a
+`page.tsx` of five lines, and an MDX file.
+
+Each cut links to the other at the foot of the page, and both the link and the
+download are `print:hidden`: a printed CV should not advertise that a second
+version of itself exists.
+
+### Regenerating the PDFs
+
+Both pages share the print stylesheet in `app/globals.css`, and each has a
+committed PDF rendered from it. Committed files do not update themselves, so
+regenerate the one you changed.
 
 ```bash
 pnpm build && pnpm start &          # serves on :3000
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --headless --disable-gpu --no-pdf-header-footer \
+CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+"$CHROME" --headless --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="$PWD/public/michael-parkadze-cv.pdf" \
   http://localhost:3000/cv
+
+"$CHROME" --headless --disable-gpu --no-pdf-header-footer \
+  --print-to-pdf="$PWD/public/michael-parkadze-cv-engineering.pdf" \
+  http://localhost:3000/cv/engineer
 ```
 
-Cmd+P on `/cv` and "Save as PDF" gives the same result by hand.
+Cmd+P on either page and "Save as PDF" gives the same result by hand.
+
+Both cuts currently land on two pages. Check after editing, because a third page
+holding nothing but `Elsewhere` is worse than cutting a bullet:
+
+```bash
+pdftotext -layout public/michael-parkadze-cv.pdf - | less
+```
 
 ## Outbound links
 
