@@ -39,7 +39,7 @@ export const cvVariants = {
   engineering: {
     slug: "cv-engineer",
     path: "/cv/engineer",
-    metaTitle: "CV — engineering",
+    metaTitle: "Engineering CV",
     pdf: "/michael-parkadze-cv-engineering.pdf",
     crossLink: "the engineering version",
   },
@@ -61,7 +61,7 @@ export function cvMetadata(variant: CvVariant, description: string): Metadata {
     description,
     alternates: { canonical: variant.path },
     openGraph: {
-      title: `${variant.metaTitle} — ${site.name}`,
+      title: `${variant.metaTitle} | ${site.name}`,
       description,
       url: variant.path,
       images: [

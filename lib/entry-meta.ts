@@ -45,7 +45,7 @@ export function indexMetadata(collection: Collection): Metadata {
     description: meta.lede,
     alternates: { canonical: meta.base },
     openGraph: {
-      title: `${meta.title} — ${site.name}`,
+      title: `${meta.title} | ${site.name}`,
       description: meta.lede,
       url: meta.base,
       images: [
