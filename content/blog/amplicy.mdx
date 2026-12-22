@@ -1,12 +1,14 @@
 ---
-title: Three things I learned in eight months at Amplicy
-summary: What being the second engineer at a security startup teaches you, before an acquisition ends it.
+title: Three things I learned in seven months at Amplicy
+summary: My first startup. How I talked my way into it, what it actually taught me, and the partnership email that turned into an acquisition.
 date: 2026-12-17
 ---
 
-I joined Amplicy as its second engineer. Eight months later Team Cymru acquired it, and the product was folded into [Pure Signal Orbit](https://www.team-cymru.com/press-releases/team-cymru-announces-pure-signal-tm-orbit-a-new-attack-surface-management-solution-to-transform-the-way-organizations-manage-digital-business-risk).
+Amplicy was the first startup I worked at. I joined as its second engineer, and seven months later Team Cymru acquired it and folded the product into [Pure Signal Orbit](https://www.team-cymru.com/press-releases/team-cymru-announces-pure-signal-tm-orbit-a-new-attack-surface-management-solution-to-transform-the-way-organizations-manage-digital-business-risk).
 
 The product was external attack surface management: find everything an organisation has exposed to the internet, including the things nobody remembers putting there, then tell them what is wrong with it.
+
+I was living in Haifa and the office was in Tel Aviv. Two hours there, two hours back, then eight or nine hours of work that needed a brain, in 2021, with no AI to think out loud at.
 
 <Photos>
   <Photo
@@ -20,32 +22,59 @@ The product was external attack surface management: find everything an organisat
     caption="Settled the only fair way"
   />
   <Photo
+    src="/images/amplicy/acquisition-day.jpg"
+    alt="Six of us lined up with our arms round each other in the meeting room, an open bottle and the cork on the table in front"
+    caption="The night it closed"
+  />
+  <Photo
     src="/images/amplicy/amplicy-jackets.jpg"
     alt="Four of us in front of the Team Cymru dragon, one still wearing an Amplicy jacket"
     caption="Still in Amplicy jackets"
   />
 </Photos>
 
-## 1. Second engineer is a job about decisions, not code
+## 1. Nobody hires you for what you already know
 
-There is no system yet, so there is nothing to maintain and nothing to learn. What there is instead is a long list of decisions nobody has made, and the knowledge that most of them will outlive you.
+Itay, who became my team lead, called me about the job while I was on a train. He asked technical questions and I answered them correctly and shallowly, and I could hear him deciding.
 
-Two I still stand behind.
+Before he could thank me for my time, I stopped him. Tell me the things that matter most to you and are most relevant to the company, I said. Give me a day. Then call me back. If there is something you need that I do not know yet, and I can learn it in a week, I am still the person you want on the team.
 
-**Event-driven, not request and response.** Scanning is slow and bursty. One customer's estate takes minutes, another's takes hours, and both arrive at once. If the user-facing product waits on a scan, the product is as slow as the slowest scan. So the scanners emit events and the product reads what has landed. Neither side waits on the other.
+He sent the topics. I spent the day on them. The second call went differently, and after a Zoom interview and one in the office I had an offer the same day.
 
-**Microservices on AWS, run with Kubernetes and Docker.** The scanners and the application have nothing in common except the data between them. They fail differently, they scale differently, and they are written by different people on different days. Keeping them apart cost us some ceremony and bought us the ability to redeploy half the system without touching the other half.
+Nobody holds everything, and most of what you do hold expires. The thing worth hiring is the rate at which someone picks things up. If you are the one being interviewed, that is also the only thing worth arguing for.
 
-## 2. Build for the change, not the list
+## 2. Knowing a technology and using one are different jobs
 
-An attack surface is not a list. It is a list that keeps changing, and the valuable part is the difference between today and yesterday. A host that appeared this morning is more interesting than a host that has been there a year.
+I knew what microservices were before Amplicy. I knew what Docker and Kubernetes were, and I had read enough about the AWS services we ran on to talk about them.
 
-Building for that from the start was cheaper than retrofitting it, and we would have had to retrofit it.
+None of that is the same as using them for something that has to stay up. I had written plenty of code before, but not to a standard I would accept now, and I had no way of knowing that until I was somewhere that had one.
 
-## 3. Spend the novelty budget where the novelty is
+Most of what I took from those seven months was not the tools anyway. It was how to work a problem at a whiteboard with other people in the room, how to behave in a meeting, and how to hear what leadership actually cares about when they are asking you about something else.
 
-Pick the boring technology for the parts that have to stay up. For us the genuinely new part was the scanning and the inventory. Everything else was a normal web application, and it should have looked like one.
+That is what a first startup gives you, and there is no way to read it instead.
 
-## What came next
+## 3. At four people, the thing nobody owns is yours
+
+First day. I joined the WhatsApp group and asked whether we had a website. One was coming: an agency was building it.
+
+I asked to see it. What came back was not something I would have put in front of a customer, and we were paying for it.
+
+So I took it. That Friday and Saturday, and a few evenings after the commute, I dragged the WordPress site into something presentable. Nobody asked me to, and I did not ask whether I could. I told the group I could not move on to anything else until it was fixed.
+
+Looking back it still was not good. I did not have the eye or the tools I have now, and all I really did was apply enough basic design to stop it looking like garbage. But the distance between what we were about to show the world and what we were actually building was embarrassing, and I could close some of it in a weekend.
+
+A company's website should look like it cost a million dollars, because for most people it is the entire product.
+
+At that size there is no queue and no owner for most things. Someone should fix this and I am fixing this are the same sentence.
+
+## The email that turned into an acquisition
+
+We had reached out to Team Cymru about a partnership. They replied, and then nothing happened for six months.
+
+The next email was not about a partnership. It was about buying us.
+
+Then came the months that happen before an acquisition closes: they read the codebase, they interviewed us, they met the team. It closed in November 2021.
+
+What I remember is not the architecture. It is that we ate lunch together every day, went out for a walk on every break, and sometimes trained in the middle of the afternoon. Seven months and four hours a day on a train, and I would still take the call.
 
 [Four years at Team Cymru](/blog/team-cymru), on the same product in a very different company.

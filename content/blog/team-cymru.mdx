@@ -1,10 +1,10 @@
 ---
-title: Four things I learned in four years at Team Cymru
-summary: On the same product through an acquisition, first as a senior engineer and then leading the team that owned it.
+title: Six things I learned in four years at Team Cymru
+summary: Arriving through an acquisition that never quite finished, doing the work nobody asked for, leading the team that owned the product, and losing a colleague.
 date: 2026-12-18
 ---
 
-Team Cymru acquired [Amplicy](/blog/amplicy) in July 2022 and folded the product into [Pure Signal Orbit](https://www.team-cymru.com/press-releases/team-cymru-announces-pure-signal-tm-orbit-a-new-attack-surface-management-solution-to-transform-the-way-organizations-manage-digital-business-risk), its attack surface management platform. I came with it and stayed until June 2025.
+Team Cymru acquired [Amplicy](/blog/amplicy) in November 2021 and folded the product into [Pure Signal Orbit](https://www.team-cymru.com/press-releases/team-cymru-announces-pure-signal-tm-orbit-a-new-attack-surface-management-solution-to-transform-the-way-organizations-manage-digital-business-risk), its attack surface management platform. I came with it and stayed until June 2025.
 
 The work was the work I already knew. The context around it was not.
 
@@ -16,8 +16,8 @@ The work was the work I already knew. The context around it was not.
   />
   <Photo
     src="/images/team-cymru/company-trip.jpg"
-    alt="The team sitting along stone terraces on a dry hillside, most of them wearing the Orbit caps"
-    caption="Out again the next day"
+    alt="The team sitting along stone terraces on a dry hillside in the north, most of them wearing the Orbit caps"
+    caption="The US team came over"
   />
   <Photo
     src="/images/team-cymru/at-the-desk.jpg"
@@ -42,32 +42,94 @@ The work was the work I already knew. The context around it was not.
   />
 </Photos>
 
-## 1. An acquisition makes your codebase everyone's problem
+## 1. An acquisition is not an event
 
-A startup codebase is full of decisions that made sense when four people could hold all of them in their heads. Inside a larger company that assumption breaks on the first day. Other teams need to depend on your service. Security review needs to read your infrastructure. A new engineer needs to run the thing locally before they lose interest.
+I kept waiting to feel acquired. A year in we still were not really integrated, and I am not sure we ever fully were.
 
-So the first stretch was not about features. It was about making the product legible to people who had not built it.
+I do not think that was anyone acting in bad faith. As far as I know it was their first acquisition, and nobody on either side had done this before. There is no manual, and everyone quietly assumes somebody else has one.
 
-## 2. An API nobody can try is an API nobody adopts
+What did change is that we grew. Amplicy was six people, three of them co-founders. At its largest the team was fifteen or sixteen.
 
-The product had been a web application with an API behind it. Some customers wanted the data, not the application.
+## 2. You cannot commit to a date you did not estimate
 
-I led the build of a client-facing gateway: the API design, the documentation, the AWS infrastructure under it, and a small web console so you could try a call before writing code against it. The documentation and the console were not extras. They were the difference between an API that existed and an API that got used.
+The thing that surprised me most was the direction deadlines travelled. Someone would promise a date, and then bring it to the engineers. No solution yet, nothing broken into parts, nothing anyone had estimated. The conversation that should have come first came last, or did not come at all.
 
-## 3. The work that ships no features makes every feature after it faster
+How do you promise a date without talking to the people who have to build the thing? Plenty of companies still work this way.
 
-Moving the repository to pnpm workspaces cut build and deploy time by roughly half. Moving database management to MongoDB Atlas cut local setup time by over 70%.
+So we built a baseline. Sprints, retrospectives, story points, and enough history to know what the team could actually carry. I got certified as a Scrum Master along the way, less for the certificate than because I wanted to see how a company that size is supposed to run.
 
-Both are easy to defer forever, because neither shows up in a release note. The Atlas win was never really about the minutes. It was that a new engineer could get the product running on their first day instead of their third.
+It took a long time, because the process was never the hard part. Getting everyone to agree on what the process is *for* was the hard part. By the end we were delivering most of what we committed to, and often more.
 
-## 4. Hiring is going to find people, not waiting for them
+None of that ceremony is about productivity. It is about being able to say yes to a customer without quietly spending your team's evenings to make it true.
 
-In November 2023 I took over the team that owned Orbit. Technical direction, delivery and timelines were mine.
+## 3. Alignment is cheaper than friction
 
-I hired most of that team, through referrals and direct outreach, one person at a time. Good engineers are not applying to anything. The job is to go and find them, and then to be worth saying yes to.
+A few months after the acquisition a group from the US came out to visit us. We went north, did a few activities, heard some history, ate together.
 
-## Leaving
+Around then I noticed something stupid. Our team was on Lenovo laptops running Windows. The rest of the company ran on Macs.
 
-I left in June 2025 to start [Gridline](https://gridline.studio).
+Nobody asked me to fix that and it was not my job. I put the case together anyway: which machine each person needed, why, what it cost, and handed it to our CTO to approve. When the machines arrived we did keyboards and mice too, so everyone had a desk worth sitting at.
 
-The thing nobody tells you about leading a team on a product you helped build is that your instinct becomes a liability. You know why every decision was made, which makes you the person least able to notice that the reasons have expired.
+Most of the team hated it. People do not want to relearn their own desk, and I had not asked them whether they wanted to. Six months later the same people were telling me they would never go back, which is roughly what I expected, because none of it was ever really about the operating system. It was about half a company doing things one way and half doing them another.
+
+Alignment is the cheapest way to remove friction, and it is almost never anybody's job.
+
+## 4. The unglamorous work has a window, and the window closes
+
+Early on, Itay and I decided to build a back office. Nobody asked for it and nobody was impressed by it. We built it because we could see it coming and we still had the room.
+
+Later we did not have the room, and by then we needed it every day.
+
+The same instinct went into everything under the product. Deploying about thirty microservices took forty-five minutes; we got it down to ten, sometimes less. Setting up a development environment meant running MongoDB locally, a VPN, a login, two-factor and fifteen to thirty minutes of your morning; we got it down to a few characters in a terminal. We moved to a shared cloud database that QA could use too, stood up a staging environment so sales could demo without fear, moved logging off Elasticsearch to Logz.io, and put real alerting behind PagerDuty.
+
+Some of it reached customers instead. A public API gateway built to be used by enterprises, with keys, throttling, real documentation, and the codebase split so the application, the public API and the back office each had their own way in. The product's interface, which I took over myself when our designer left, because somebody had to.
+
+None of it shows up in a release note. All of it is the difference between a startup's product and something a large company will agree to depend on.
+
+And all of it before AI. A good share of that work is two weeks now.
+
+## 5. The title arrives after the job
+
+I was not asked to lead the team. I pushed for it.
+
+Leading a team is mostly not engineering. It is one-on-ones, noticing when somebody is struggling, making sure people are heard, caring whether the week was any good for them. Those things were not happening, so I started doing them, without a title and without being asked.
+
+If you had asked my team who their lead was, they would have said me about a year before it was official. That meant more than the promotion did, because it meant the part I had chosen to do was the part that mattered to them.
+
+I took the team officially in November 2023 and hired most of it myself, through referrals and direct outreach, one person at a time.
+
+Being a lead is not a prize for being the strongest engineer in the room. It is a different job, and it is not a job for everyone.
+
+## 6. Nobody should be an entire department
+
+We had a colleague called Grisha. He died on his way to work, suddenly, at forty.
+
+It started as an ordinary day. Grisha was always first into the office and that morning he was not, and I made a joke about it — if Grisha is not here first, something has happened. Around eleven one of my managers asked whether I had heard from him. I had not. At lunch the team went down, bought food and carried it back up to eat at our desks, and when the door opened I saw the face of our general manager, who had been Amplicy's CEO, and I knew before he said anything.
+
+It did not seem real. He did not even drive to work, he took the train. It was his heart. It stopped.
+
+The first thing I took from that is the obvious thing and I am not going to dress it up. You get an amount of time and you are not told how much. Being grateful for it is not a soft skill, it is most of a healthy life.
+
+The second thing took longer to see. Grisha was not an engineer. He ran the analyst side of the product, and he was the only person who understood how it worked. Not most of it. All of it. When he was gone, projects were cancelled outright and the rest landed on people who were not ready to carry them, and we spent months reassembling work that had only ever existed in one person's head, without AI to help us read what he left behind.
+
+It had been visible long before. It always is. One person holding an entire function looks like dependability right up until the day it looks like what it is.
+
+That was also, I think, the point where things started going downhill for our part of the company.
+
+## What happened to Orbit
+
+Orbit grew, and we were good at building it. I thought we were the strongest engineering team in the company, and I do not think the people who needed to notice that noticed it in time.
+
+It ran for about a year after I left, and then customers were told it was ending. Some of what it did was absorbed into another product.
+
+I spent nearly four years on something that no longer exists. That happens to most software and it still felt like something.
+
+## Why Gridline exists
+
+Something changed when I took the team officially. The product owner had changed too, from one of the founders to someone hired for the role, and the two of us worked better than any pairing I had been part of. No ego in the room. Nobody defending territory, nobody sliding a problem across the table and calling it somebody else's. We just tried to make the thing work.
+
+That is rarer than it should be. Almost none of the friction I have seen inside companies is technical. It is one department deciding that another department's problem is not theirs.
+
+That stretch is why [Gridline](https://gridline.studio) exists. I left in June 2025 to build it around the thing that worked: one team, the same values, the same goal, nobody in it only for themselves and nobody in it only for the company.
+
+And the way I try to run it is the way I tried to run the team. The best idea wins, whoever brought it, as long as you can say out loud why it is better. Not because of who you are, and not because you got to decide.
