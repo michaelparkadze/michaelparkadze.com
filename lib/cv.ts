@@ -22,8 +22,8 @@ export type CvVariant = {
    * file you attach to an application is the whole point of having two.
    */
   pdf: string;
-  /** How this cut is offered from the other one, in one sentence. */
-  crossLink: string;
+  /** The word on this cut's button in the switch at the top of the page. */
+  switchLabel: string;
 };
 
 export const cvVariants = {
@@ -33,7 +33,7 @@ export const cvVariants = {
     path: "/cv",
     metaTitle: "CV",
     pdf: "/michael-parkadze-cv.pdf",
-    crossLink: "the leadership version",
+    switchLabel: "Leadership",
   },
   /** What was built, what it ran on, and what the numbers were. */
   engineering: {
@@ -41,18 +41,11 @@ export const cvVariants = {
     path: "/cv/engineer",
     metaTitle: "Engineering CV",
     pdf: "/michael-parkadze-cv-engineering.pdf",
-    crossLink: "the engineering version",
+    switchLabel: "Engineering",
   },
 } as const satisfies Record<string, CvVariant>;
 
 export const cvVariantList = Object.values(cvVariants);
-
-/** The other cut, for the line at the foot of a CV page. */
-export function otherCv(variant: CvVariant): CvVariant {
-  return variant.slug === cvVariants.leadership.slug
-    ? cvVariants.engineering
-    : cvVariants.leadership;
-}
 
 /** Page metadata for a cut. `description` is the MDX summary, read by the route. */
 export function cvMetadata(variant: CvVariant, description: string): Metadata {
