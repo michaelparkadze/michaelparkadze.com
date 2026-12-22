@@ -74,6 +74,11 @@ gallery can wait for its pictures without the page looking broken.
 A tall photograph loses its top and bottom to the square frame, which can take
 somebody's head off. `focus="top"` (or `"bottom"`) keeps that end instead.
 
+A wide photograph has the opposite problem: the square frame takes about a
+fifth off each end, which loses whoever is standing at the edge of a group.
+`wide` renders that print in a 16:9 frame instead, at roughly twice the
+width, and the strip still fits a phone.
+
 ## Editing the CV
 
 `content/pages/cv.mdx`, same front matter minus `date` and `draft`. Bump

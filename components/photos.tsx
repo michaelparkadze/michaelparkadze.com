@@ -20,6 +20,13 @@ type PhotoProps = {
    * the square frame. Centre by default; "top" saves heads in a tall shot.
    */
   focus?: "top" | "center" | "bottom";
+  /**
+   * Render the print in a wide frame rather than a square one, keeping the
+   * whole of a landscape photograph. A square frame covers a 16:9 picture by
+   * taking about a fifth off each end, which cuts out whoever is standing at
+   * the edge of a group.
+   */
+  wide?: boolean;
 };
 
 const focusClass = {
@@ -103,16 +110,18 @@ function PolaroidCard({
   photo: PhotoProps;
   onOpen?: () => void;
 }) {
-  const { src, alt = "", caption, focus = "center" } = photo;
+  const { src, alt = "", caption, focus = "center", wide = false } = photo;
 
   const card = (
     <div className="polaroid">
-      <div className="polaroid-window h-[180px] w-[180px]">
+      <div
+        className={`polaroid-window h-[180px] ${wide ? "w-[320px]" : "w-[180px]"}`}
+      >
         {src ? (
           <Image
             src={src}
             alt={alt}
-            width={360}
+            width={wide ? 640 : 360}
             height={360}
             className={`h-full w-full object-cover ${focusClass[focus]}`}
           />
