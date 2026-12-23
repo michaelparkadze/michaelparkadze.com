@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} — Software engineer`,
+    title: `${site.name} | Software engineer`,
     description: site.description,
     url: site.url,
     locale: "en_GB",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — Software engineer`,
+    title: `${site.name} | Software engineer`,
     description: site.description,
     images: ["/og"],
   },

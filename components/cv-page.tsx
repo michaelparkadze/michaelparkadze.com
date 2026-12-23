@@ -6,40 +6,22 @@ import { type CvVariant, cvVariantList } from "@/lib/cv";
 import { renderMdx } from "@/lib/mdx";
 
 /**
- * The switch between the two cuts. Two links in a pill rather than a control:
- * each cut is its own URL, so switching is a navigation, it survives a reload,
- * and it works with JavaScript off. The current one is a span, not a link to
- * the page you are already on.
+ * The pointer to the other cut. A sentence, not a control: each cut is its own
+ * URL, so moving between them is a navigation that survives a reload and works
+ * with JavaScript off. A segmented control would also have been the only piece
+ * of app furniture on a site otherwise made of text. Both cuts word this line
+ * to the same length, so switching does not move the page under the reader.
  */
 function CvSwitch({ current }: { current: CvVariant }) {
-  return (
-    <nav
-      aria-label="CV version"
-      className="mt-8 inline-flex gap-1 rounded-full border border-rule p-1 text-[0.875rem] print:hidden"
-    >
-      {cvVariantList.map((variant) => {
-        const isCurrent = variant.slug === current.slug;
-        const shape = "rounded-full px-3.5 py-1 no-underline";
+  const other = cvVariantList.find((variant) => variant.slug !== current.slug);
+  if (!other) return null;
 
-        return isCurrent ? (
-          <span
-            key={variant.slug}
-            aria-current="page"
-            className={`${shape} bg-signal-sunk text-signal`}
-          >
-            {variant.switchLabel}
-          </span>
-        ) : (
-          <Link
-            key={variant.slug}
-            href={variant.path}
-            className={`${shape} text-ink-muted hover:text-signal`}
-          >
-            {variant.switchLabel}
-          </Link>
-        );
-      })}
-    </nav>
+  return (
+    <p className="mt-5 max-w-[34rem] text-[0.9375rem] text-ink-subtle print:hidden">
+      {current.switchLabel} cut.{" "}
+      <Link href={other.path}>Read the {other.switchLabel.toLowerCase()} one</Link>{" "}
+      instead.
+    </p>
   );
 }
 
