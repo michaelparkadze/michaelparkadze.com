@@ -6,6 +6,13 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/notes/[slug]": ["./content/**/*"],
   },
+
+  // /cv served the leadership cut, and the engineering cut lived at
+  // /cv/engineer. The engineering cut is the default now, so the old URL is
+  // kept alive rather than broken for anyone holding the link.
+  async redirects() {
+    return [{ source: "/cv/engineer", destination: "/cv", permanent: true }];
+  },
 };
 
 export default nextConfig;

@@ -85,10 +85,15 @@ The same nine years, written twice, because a hiring manager reading for a lead
 and one reading for a senior engineer are looking for opposite evidence in the
 same history.
 
-| File                            | URL            | Written for                                                      |
-| ------------------------------- | -------------- | ---------------------------------------------------------------- |
-| `content/pages/cv.mdx`          | `/cv`          | Leadership. Team, hiring, delivery, how I lead. Light on tools.    |
-| `content/pages/cv-engineer.mdx` | `/cv/engineer` | Senior engineer. What was built, what it ran on, the numbers.      |
+| File                              | URL               | Written for                                                   |
+| --------------------------------- | ----------------- | ------------------------------------------------------------- |
+| `content/pages/cv-engineer.mdx`   | `/cv`             | Senior engineer. What was built, what it ran on, the numbers.  |
+| `content/pages/cv-leadership.mdx` | `/cv/leadership`  | Leadership. Scope, hiring, delivery. Light on tools.           |
+
+The engineering cut is the default, so it holds the bare `/cv` and the bare
+`michael-parkadze-cv.pdf`, which is the file that gets attached to an
+application. `/cv/engineer` served it before and now redirects, in
+`next.config.ts`.
 
 Front matter is a page's: `title`, `summary`, `updated`, no `date` and no
 `draft`. Bump `updated` when the content changes; the page prints it at the
@@ -116,13 +121,14 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
   http://localhost:3000/cv
 
 "$CHROME" --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="$PWD/public/michael-parkadze-cv-engineering.pdf" \
-  http://localhost:3000/cv/engineer
+  --print-to-pdf="$PWD/public/michael-parkadze-cv-leadership.pdf" \
+  http://localhost:3000/cv/leadership
 ```
 
 Cmd+P on either page and "Save as PDF" gives the same result by hand.
 
-Both cuts currently land on two pages. Check after editing, because a third page
+The leadership cut lands on two pages and the engineering cut on three, the
+third being a full `Stack` section. Check after editing, because a last page
 holding nothing but `Elsewhere` is worse than cutting a bullet:
 
 ```bash

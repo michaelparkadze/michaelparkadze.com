@@ -1,7 +1,7 @@
 ---
 title: CV
 summary: Nine years building software, most of it security products. Event-driven services on AWS, and the API on top of them.
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 ## Experience
@@ -34,7 +34,7 @@ Senior Full Stack Engineer. November 2021 to November 2023. Ramat Gan, hybrid.
 - Introduced shared TypeScript types and shared packages across the frontend, the backend and roughly thirty microservices, so a contract change broke the build instead of production.
 - Cut deployment of roughly thirty microservices from forty-five minutes to under ten, moving the repository onto pnpm workspaces and rebuilding the CI/CD pipeline around what had actually changed.
 - Reduced new-engineer setup from fifteen to thirty minutes of local MongoDB, VPN, login and two-factor to a single command, moving database management to MongoDB Atlas on an instance QA shared.
-- Made the cloud environment reproducible as infrastructure as code, so a whole environment could be rebuilt from the repository rather than from memory.
+- Made the whole cloud environment reproducible from CloudFormation, so an environment could be rebuilt from the repository rather than from anybody's memory.
 - Built the QA automation from nothing: Playwright and Cypress end-to-end suites alongside Jest unit tests, run on every pipeline.
 - Improved observability: structured logging moved off self-hosted Elasticsearch to Logz.io, with alerting and an on-call rotation behind PagerDuty.
 - Implemented authentication flows and role-based access control in-house across the application, the public API and the back office, each with its own way in to the same services.
@@ -63,7 +63,7 @@ Full Stack Engineer. February 2019 to March 2021. Tel Aviv.
 - **Frontend:** React, Next.js, Redux, Angular, Tailwind, SCSS, design systems, accessibility, Figma
 - **Backend:** Node.js, Express, event-driven microservices, database per service, public APIs, authentication and role-based access control
 - **Data:** MongoDB, MongoDB Atlas, query optimisation
-- **Infrastructure:** AWS (EKS, S3, SQS, SNS, SES), Kubernetes, Docker, infrastructure as code, CI/CD, pnpm monorepos, Vite, Git
+- **Infrastructure:** AWS (EKS, S3, SQS, SNS, SES), Kubernetes, Docker, CloudFormation, CI/CD, pnpm monorepos, Vite, Git
 - **Testing:** Playwright, Cypress, Jest
 - **Operations:** Logz.io, PagerDuty, staging and release environments, on-call
 - **Practice:** Agile sprint cycles, estimation, Jira, code review, interviewing and hiring, technical documentation

@@ -12,8 +12,8 @@ import { site } from "./site";
  */
 export type CvVariant = {
   /** The file under content/pages, and the key the loader looks it up by. */
-  slug: "cv" | "cv-engineer";
-  /** Where the page is served. The leadership cut keeps the bare /cv. */
+  slug: "cv-engineer" | "cv-leadership";
+  /** Where the page is served. The engineering cut keeps the bare /cv. */
   path: string;
   /** Title in the tab and the social card. The <h1> comes from the MDX. */
   metaTitle: string;
@@ -27,21 +27,25 @@ export type CvVariant = {
 };
 
 export const cvVariants = {
-  /** Fewer tools, more team. What the job cost and what it returned. */
-  leadership: {
-    slug: "cv",
-    path: "/cv",
-    metaTitle: "CV",
-    pdf: "/michael-parkadze-cv.pdf",
-    switchLabel: "Leadership",
-  },
-  /** What was built, what it ran on, and what the numbers were. */
+  /**
+   * The default cut, and the one /cv serves: what was built, what it ran on,
+   * and the numbers. Its PDF takes the plain filename, because that is the one
+   * that gets attached to an application.
+   */
   engineering: {
     slug: "cv-engineer",
-    path: "/cv/engineer",
+    path: "/cv",
     metaTitle: "Engineering CV",
-    pdf: "/michael-parkadze-cv-engineering.pdf",
+    pdf: "/michael-parkadze-cv.pdf",
     switchLabel: "Engineering",
+  },
+  /** Fewer tools, more team. Scope, hiring, delivery. */
+  leadership: {
+    slug: "cv-leadership",
+    path: "/cv/leadership",
+    metaTitle: "Leadership CV",
+    pdf: "/michael-parkadze-cv-leadership.pdf",
+    switchLabel: "Leadership",
   },
 } as const satisfies Record<string, CvVariant>;
 

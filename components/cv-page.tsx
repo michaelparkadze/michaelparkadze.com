@@ -27,7 +27,8 @@ function CvSwitch({ current }: { current: CvVariant }) {
 
 /**
  * One CV page. Both cuts render through here, so the only difference between
- * /cv and /cv/engineer is which Markdown file is read and which PDF is offered.
+ * /cv and /cv/leadership is which Markdown file is read and which PDF is
+ * offered.
  *
  * The switch and the download are print:hidden: a printed CV should not
  * advertise that a second version of itself exists.
@@ -52,7 +53,7 @@ export async function CvPage({ variant }: { variant: CvVariant }) {
       </p>
 
       {page.updated ? (
-        <p className="mt-6 text-[0.875rem] text-ink-subtle">
+        <p className="mt-6 text-[0.875rem] text-ink-subtle print:mt-2">
           Last updated <time dateTime={page.updated}>{formatDate(page.updated)}</time>.
         </p>
       ) : null}

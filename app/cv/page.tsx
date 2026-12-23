@@ -4,13 +4,13 @@ import { getPage } from "@/lib/content";
 import { cvMetadata, cvVariants } from "@/lib/cv";
 import { site } from "@/lib/site";
 
-const variant = cvVariants.leadership;
+const variant = cvVariants.engineering;
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPage(variant.slug);
   return cvMetadata(variant, page?.summary ?? site.description);
 }
 
-export default function LeadershipCvPage() {
+export default function EngineeringCvPage() {
   return <CvPage variant={variant} />;
 }
