@@ -83,3 +83,25 @@ export function Row({
     </li>
   );
 }
+
+/**
+ * A set of titles in two columns and nothing else: no dates, no summaries.
+ * A note is either current or it gets rewritten, so there is no date worth
+ * printing beside one, and the subject in the title is the whole entry. One
+ * column on a phone, where two would leave both too narrow to read.
+ */
+export function TitleList({
+  items,
+}: {
+  items: readonly { href: string; title: string }[];
+}) {
+  return (
+    <ul className="columns-1 gap-x-10 sm:columns-2">
+      {items.map((item) => (
+        <li key={item.href} className="mb-2 break-inside-avoid">
+          <Link href={item.href}>{item.title}</Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

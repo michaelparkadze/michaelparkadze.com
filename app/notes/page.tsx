@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageTop, Row, Shell } from "@/components/shell";
+import { PageTop, Shell, TitleList } from "@/components/shell";
 import { collections } from "@/lib/collections";
 import { getNotes } from "@/lib/content";
 import { indexMetadata } from "@/lib/entry-meta";
@@ -18,16 +18,15 @@ export default async function NotesPage() {
           Nothing here yet.
         </p>
       ) : (
-        <ul className="mt-12">
-          {notes.map((note) => (
-            <Row
-              key={note.slug}
-              href={`/notes/${note.slug}`}
-              title={note.title}
-              note={note.summary}
-            />
-          ))}
-        </ul>
+        <div className="mt-12">
+          {/* The same list as the home page, so the two cannot drift apart. */}
+          <TitleList
+            items={notes.map((note) => ({
+              href: `/notes/${note.slug}`,
+              title: note.title,
+            }))}
+          />
+        </div>
       )}
     </Shell>
   );

@@ -34,7 +34,7 @@ Front matter, the same for both:
 | Field     | Required | Notes                                                           |
 | --------- | -------- | --------------------------------------------------------------- |
 | `title`   | yes      | Shown as the page heading and the `<title>`.                      |
-| `summary` | yes      | One sentence, used on the index, in RSS, and in search results.   |
+| `summary` | yes      | One sentence. Blog index, RSS, OG tags and search. Not the notes index. |
 | `date`    | yes      | `YYYY-MM-DD`. Sorts the index and sets the RSS date.              |
 | `updated` | no       | `YYYY-MM-DD`. A note shows this instead of `date`.                |
 | `draft`   | no       | `true` keeps it on localhost only.                                |
@@ -48,6 +48,24 @@ them on every edit would be noise in a reader.
 
 A section on the home page renders only when it has something in it, so an empty
 `content/notes` leaves no empty heading behind.
+
+### How the two indexes differ
+
+The blog index is a list of rows: title, date, summary, one rule between each.
+The notes index is `TitleList` in `components/shell.tsx`, which is the same two
+columns of bare titles that the home page uses, and the home page and `/notes`
+render it from the same component so the two cannot drift apart.
+
+Notes carry no date and no summary on the index. A note is either current or it
+gets rewritten, so a date beside one says nothing a reader can use, and the
+subject in the title is the whole entry. That only works if notes are named
+after their subject rather than given headlines: `Deadlines, process and people`
+reads as a topic in a list of topics, and `Nobody asked the engineer` does not.
+The note page itself prints `Updated <date>`, taken from `updated` and falling
+back to `date`.
+
+Notes still sort newest first, which is invisible on an index that prints no
+dates. If the order ever needs to be deliberate, that is the thing to change.
 
 ## Photographs in a post
 

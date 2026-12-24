@@ -7,11 +7,18 @@ const nextConfig: NextConfig = {
     "/notes/[slug]": ["./content/**/*"],
   },
 
-  // /cv served the leadership cut, and the engineering cut lived at
-  // /cv/engineer. The engineering cut is the default now, so the old URL is
-  // kept alive rather than broken for anyone holding the link.
+  // Two URLs that have been published and should not break: the engineering CV
+  // cut moved from /cv/engineer to the bare /cv, and the first note was renamed
+  // after its subject so that it reads as a topic in the notes list.
   async redirects() {
-    return [{ source: "/cv/engineer", destination: "/cv", permanent: true }];
+    return [
+      { source: "/cv/engineer", destination: "/cv", permanent: true },
+      {
+        source: "/notes/nobody-asked-the-engineer",
+        destination: "/notes/deadlines",
+        permanent: true,
+      },
+    ];
   },
 };
 

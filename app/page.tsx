@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Covers } from "@/components/covers";
-import { Row, Section, Shell } from "@/components/shell";
+import { Row, Section, Shell, TitleList } from "@/components/shell";
 import { formatDateShort, getNotes, getPosts, yearOf } from "@/lib/content";
 import { site } from "@/lib/site";
 
@@ -36,14 +36,13 @@ export default async function HomePage() {
       {notes.length > 0 ? (
         <Section label="Notes">
           {/* Named by subject, so the list reads as a set of topics rather than
-            * a set of articles. No dates: a note is current or it is rewritten. */}
-          <ul className="columns-1 gap-x-10 sm:columns-2">
-            {notes.map((note) => (
-              <li key={note.slug} className="mb-2 break-inside-avoid">
-                <Link href={`/notes/${note.slug}`}>{note.title}</Link>
-              </li>
-            ))}
-          </ul>
+            * a set of articles. The same list is the whole of /notes. */}
+          <TitleList
+            items={notes.map((note) => ({
+              href: `/notes/${note.slug}`,
+              title: note.title,
+            }))}
+          />
         </Section>
       ) : null}
 
