@@ -6,6 +6,33 @@ import { type CvVariant, cvVariantList } from "@/lib/cv";
 import { renderMdx } from "@/lib/mdx";
 
 /**
+ * The two ways to take the CV away. A <details> rather than a menu built from
+ * state: it is the one native control that opens and closes without
+ * JavaScript, which keeps this page server-rendered like the rest of the site.
+ *
+ * The PDF is the committed file for attaching to an application. The Markdown
+ * is generated from the same MDX the page renders, for anyone pasting it into
+ * a form or an applicant tracking system rather than reading it.
+ */
+function CvDownload({ variant }: { variant: CvVariant }) {
+  return (
+    <details className="group relative">
+      <summary className="cursor-pointer list-none text-ink-subtle underline underline-offset-[6px] marker:content-none hover:text-signal [&::-webkit-details-marker]:hidden">
+        Download
+      </summary>
+      <div className="absolute left-0 top-full z-10 mt-3 flex min-w-[9rem] flex-col gap-2 border border-rule bg-paper px-4 py-3">
+        <a href={variant.pdf} download>
+          PDF
+        </a>
+        <a href={variant.markdown} download={variant.markdownFile}>
+          Markdown
+        </a>
+      </div>
+    </details>
+  );
+}
+
+/**
  * The switch between the two cuts, as tabs rather than a sentence: a reader
  * who does not already know there are two versions will not find out from a
  * line of prose, and the whole point of writing it twice is that they choose.
@@ -18,10 +45,7 @@ import { renderMdx } from "@/lib/mdx";
  */
 function CvSwitch({ current }: { current: CvVariant }) {
   return (
-    <nav
-      aria-label="CV version"
-      className="mt-6 flex justify-end gap-6 text-[0.9375rem] print:hidden"
-    >
+    <nav aria-label="CV version" className="flex gap-6">
       {cvVariantList.map((variant) =>
         variant.slug === current.slug ? (
           <span
@@ -62,15 +86,16 @@ export async function CvPage({ variant }: { variant: CvVariant }) {
   return (
     <Shell>
       <PageTop title={page.title} lede={page.summary || undefined} />
-      <CvSwitch current={variant} />
+
+      {/* One row: what you can take away on the left, which cut you are
+        * reading on the right. Both are print:hidden, so a printed CV does not
+        * advertise that a second version of itself exists. */}
+      <div className="mt-6 flex items-baseline justify-between text-[0.9375rem] print:hidden">
+        <CvDownload variant={variant} />
+        <CvSwitch current={variant} />
+      </div>
 
       <div className="prose mt-10">{content}</div>
-
-      <p className="mt-16 text-[0.9375rem] print:hidden">
-        <a href={variant.pdf} download>
-          Download as PDF
-        </a>
-      </p>
 
       {page.updated ? (
         <p className="mt-6 text-[0.875rem] text-ink-subtle print:mt-2">

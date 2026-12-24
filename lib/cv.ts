@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { formatDate, getPage } from "./content";
 import { site } from "./site";
 
 /**
@@ -22,7 +23,15 @@ export type CvVariant = {
    * file you attach to an application is the whole point of having two.
    */
   pdf: string;
-  /** The word on this cut's button in the switch at the top of the page. */
+  /**
+   * The same cut as Markdown, generated from the MDX rather than committed:
+   * the source of a CV is more useful to anyone pasting it into a form or a
+   * tracking system than a PDF they have to retype.
+   */
+  markdown: string;
+  /** The name the Markdown download is saved under. */
+  markdownFile: string;
+  /** The word on this cut's tab in the switch at the top of the page. */
   switchLabel: string;
 };
 
@@ -37,6 +46,8 @@ export const cvVariants = {
     path: "/cv",
     metaTitle: "Engineering CV",
     pdf: "/michael-parkadze-cv.pdf",
+    markdown: "/cv.md",
+    markdownFile: "michael-parkadze-cv.md",
     switchLabel: "Engineering",
   },
   /** Fewer tools, more team. Scope, hiring, delivery. */
@@ -45,6 +56,8 @@ export const cvVariants = {
     path: "/cv/leadership",
     metaTitle: "Leadership CV",
     pdf: "/michael-parkadze-cv-leadership.pdf",
+    markdown: "/cv/leadership.md",
+    markdownFile: "michael-parkadze-cv-leadership.md",
     switchLabel: "Leadership",
   },
 } as const satisfies Record<string, CvVariant>;
@@ -71,4 +84,28 @@ export function cvMetadata(variant: CvVariant, description: string): Metadata {
       ],
     },
   };
+}
+
+/**
+ * A cut served as Markdown, for the two routes that offer it. The PDFs are
+ * committed files rendered from the print stylesheet; this is built from the
+ * same MDX the page renders, so it cannot fall out of step with the page the
+ * way a committed file can.
+ */
+export async function cvMarkdownResponse(variant: CvVariant) {
+  const page = await getPage(variant.slug);
+  if (!page) return new Response("Not found", { status: 404 });
+
+  const updated = page.updated
+    ? `\n\nLast updated ${formatDate(page.updated)}.\n`
+    : "\n";
+  const body = `# ${page.title}\n\n${page.summary}\n\n${page.body.trim()}${updated}`;
+
+  return new Response(body, {
+    headers: {
+      "content-type": "text/markdown; charset=utf-8",
+      "content-disposition": `attachment; filename="${variant.markdownFile}"`,
+      "cache-control": "public, max-age=3600",
+    },
+  });
 }

@@ -128,6 +128,23 @@ tabs are always drawn: the current cut is in full ink with a heavier underline,
 the other is muted. They are plain links to two URLs, so the switch survives a
 reload and works with JavaScript off.
 
+Download sits on the same row, on the left. It is a `<details>` rather than a
+menu built from state, because that is the one native control that opens and
+closes without JavaScript, and `components/photos.tsx` is meant to stay the
+only client component on the site. It offers two things:
+
+| Format | Where it comes from |
+| --- | --- |
+| PDF | The committed file in `public/`, rendered from the print view. |
+| Markdown | `/cv.md` and `/cv/leadership.md`, generated from the MDX at build. |
+
+The Markdown is for anyone pasting the CV into a form or an applicant tracking
+system rather than reading it. Both routes are `force-static` and send a
+`content-disposition` filename, so they save as `michael-parkadze-cv.md` and
+`michael-parkadze-cv-leadership.md` rather than as the route name. Because they
+are built from the same MDX the page renders, they cannot drift from the page
+the way the committed PDFs can.
+
 The tabs and the download are `print:hidden`: a printed CV should not advertise
 that a second version of itself exists.
 
