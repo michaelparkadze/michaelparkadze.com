@@ -11,7 +11,7 @@ export const collections = {
     title: "Blog",
     lede: "Longer pieces, written once and left alone. Mostly what building and running software has taught me.",
     backLabel: "All posts",
-    /** Dated and read newest first. */
+    /** Dated: shown with a date, sorted newest first. */
     dated: true,
   },
   notes: {
@@ -20,6 +20,7 @@ export const collections = {
     title: "Notes",
     lede: "Shorter pages I keep up to date rather than publish and forget: what I use, what I think, what is worth a look.",
     backLabel: "All notes",
+    /** Undated: no date on the index, so the list is sorted by title. */
     dated: false,
   },
 } as const satisfies Record<Collection, unknown>;

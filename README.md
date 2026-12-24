@@ -64,8 +64,10 @@ reads as a topic in a list of topics, and `Nobody asked the engineer` does not.
 The note page itself prints `Updated <date>`, taken from `updated` and falling
 back to `date`.
 
-Notes still sort newest first, which is invisible on an index that prints no
-dates. If the order ever needs to be deliberate, that is the thing to change.
+Order follows from that. Posts sort newest first; notes sort by title, because
+an index that prints no dates should not be ordered by one. `dated` in
+`lib/collections.ts` picks which, and it is the only switch. If the notes ever
+want a curated order instead, that is the line to change.
 
 ## Photographs in a post
 

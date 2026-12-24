@@ -1,0 +1,141 @@
+---
+title: Setting up a new Mac
+summary: What goes on a machine before I can work on it, and the one thing each of these does that nothing else does.
+date: 2026-12-24
+updated: 2026-12-24
+---
+
+Everything I install on a new machine, roughly in the order I miss it. This is
+an index rather than a recommendation: the reason is there so you can tell
+whether it applies to you.
+
+## First twenty minutes
+
+Nothing works until these do.
+
+**[Homebrew](https://brew.sh).** Everything below installs from here, which is
+the only reason a new machine takes an evening rather than a weekend.
+
+**[1Password](https://1password.com), with the CLI.** The CLI is the part worth
+saying out loud. `op` keeps secrets out of `.env` files and out of shell
+history, so a credential never has to sit in a file I might commit.
+
+**[Ghostty](https://ghostty.org).** Fast, native, and configured in a plain text
+file I can keep in a repository. I had iTerm for years and do not miss the
+preference panes.
+
+**zsh with [oh-my-zsh](https://ohmyz.sh) and
+[powerlevel10k](https://github.com/romkatv/powerlevel10k).** Git state in the
+prompt, so I stop committing to the wrong branch.
+
+**[direnv](https://direnv.net).** Per-directory environment variables that
+appear when I `cd` in and vanish when I leave. No more wondering which project's
+variables are currently loaded.
+
+**[gh](https://cli.github.com).** Pull requests from the terminal. The web UI is
+a worse place to open one.
+
+## How I actually work
+
+**[Claude Code](https://claude.com/claude-code).** The reason the rest of this
+list got shorter rather than longer.
+
+**[Cursor](https://cursor.com) and [VS Code](https://code.visualstudio.com).**
+Both, because the extension I need is always in the other one.
+
+**[Raycast](https://raycast.com).** Spotlight with a window manager, a
+clipboard, snippets and scripts behind it. The first thing I install after a
+terminal, and the thing I would miss within a minute.
+
+**[Maccy](https://maccy.app).** Clipboard history, nothing else, no account.
+Copying over something you still needed stops being a category of mistake.
+
+**[Hex](https://anoma.ly/hex).** Local voice dictation. Local is the whole
+point: it is fast because nothing leaves the machine, so I use it for the long
+thinking-out-loud messages I would never have typed. A fair amount of this site
+was spoken rather than written.
+
+**[Rectangle](https://rectangleapp.com).** Window halves and thirds by keyboard.
+
+**[Vorssaint](https://github.com/vorssaint/vorssaint-utils).** Keep-awake,
+system monitor and a per-app volume mixer in the menu bar, which is three
+utilities I used to run separately.
+
+**[BetterDisplay](https://github.com/waydabber/BetterDisplay).** Makes a
+non-Apple monitor behave, including proper scaling and brightness that the
+keyboard keys actually reach.
+
+**[Obsidian](https://obsidian.md).** Markdown files in a folder I own. Notion
+for anything other people have to read.
+
+**[Linear](https://linear.app).** The only issue tracker I have used that does
+not make me feel like I am doing admin.
+
+## Running and shipping things
+
+**[Docker](https://docker.com).** Someone else's database, exactly once, exactly
+their version.
+
+**[MongoDB](https://mongodb.com), with Compass and `mongosh`.** Compass for
+looking, `mongosh` for doing, and never the other way round.
+
+**[Postman](https://postman.com) and [Hoppscotch](https://hoppscotch.io).**
+Hoppscotch when I want to poke an endpoint without signing into anything.
+
+**Node and [pnpm](https://pnpm.io).** pnpm because disk is not free and
+workspaces should not be hard.
+
+**[awscli](https://aws.amazon.com/cli) with
+[granted](https://granted.dev).** Granted is the fix for having more than one
+AWS account: role switching that takes a second instead of a copied-out set of
+keys.
+
+**[Tailscale](https://tailscale.com).** My machines on one network without
+opening anything to the internet. Having spent years looking at what companies
+leave exposed, I am not running a port forward at home.
+
+**[ffmpeg](https://ffmpeg.org) and [pandoc](https://pandoc.org).** Between them
+they convert almost anything into almost anything, which comes up more often
+than it sounds like it would.
+
+## Guitar
+
+**[Logic Pro](https://www.apple.com/logic-pro/).** Where the covers get
+recorded.
+
+**[Neural DSP](https://neuraldsp.com) and [TONE3000](https://www.tone3000.com).**
+Amp modelling good enough that the neighbours never find out, plus a library of
+other people's captures, which is the single fastest way to get a tone you were
+not going to build yourself.
+
+**[Guitar Pro](https://www.guitar-pro.com).** For learning the part properly
+instead of approximately.
+
+**Focusrite Control.** Because the interface needs it.
+
+**[Kaset](https://github.com/sozercan/kaset).** A native YouTube Music client,
+which is a small thing that improves a large number of hours.
+
+## Making things look like something
+
+The [Gridline](https://gridline.studio) half of the machine.
+
+**[Figma](https://figma.com) and [Framer](https://framer.com).**
+
+**Illustrator and After Effects.**
+
+**[Blender](https://blender.org) and [SketchUp](https://sketchup.com).**
+
+**[Unity](https://unity.com).**
+
+## Not working
+
+**[Steam](https://store.steampowered.com), and
+[Moonlight](https://moonlight-stream.org) with
+[Sunshine](https://github.com/LizardByte/Sunshine)** on the machine with the
+graphics card, so the game runs there and I play it here.
+
+**[CrossOver](https://www.codeweavers.com/crossover).** For the Windows-only
+ones worth the trouble.
+
+**[Discord](https://discord.com).** Still where the people are.

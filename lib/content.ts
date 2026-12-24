@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
+import { collections } from "./collections";
 
 const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -76,9 +77,17 @@ export async function getEntries(collection: Collection): Promise<Entry[]> {
     }),
   );
 
+  /**
+   * Posts are read newest first. Notes print no date anywhere a reader can see
+   * one, so sorting them by date would put them in an order nobody can account
+   * for: they go alphabetically instead, which at least explains itself.
+   */
+  const byDate = (a: Entry, b: Entry) => b.date.localeCompare(a.date);
+  const byTitle = (a: Entry, b: Entry) => a.title.localeCompare(b.title, "en");
+
   return entries
     .filter((entry) => includeDrafts || !entry.draft)
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort(collections[collection].dated ? byDate : byTitle);
 }
 
 export async function getEntry(
