@@ -118,13 +118,31 @@ application. `/cv/engineer` served it before and now redirects, in
 Front matter is a page's: `title`, `summary`, `updated`, no `date` and no
 `draft`. Bump `updated` when the content changes; the page prints it at the
 bottom. Both render through `components/cv-page.tsx`, and everything that
-differs between them — route, PDF, tab title, the sentence linking across to the
-other cut — lives in `lib/cv.ts`. Adding a third cut is a row in `cvVariants`, a
+differs between them — route, PDF, tab title, the word on its tab — lives in
+`lib/cv.ts`. Adding a third cut is a row in `cvVariants`, a
 `page.tsx` of five lines, and an MDX file.
 
-Each cut links to the other at the foot of the page, and both the link and the
-download are `print:hidden`: a printed CV should not advertise that a second
-version of itself exists.
+The two cuts are switched with tabs under the lede, right-aligned so the strip
+sits in the same place on both pages and nothing moves when you switch. Both
+tabs are always drawn: the current cut is in full ink with a heavier underline,
+the other is muted. They are plain links to two URLs, so the switch survives a
+reload and works with JavaScript off.
+
+The tabs and the download are `print:hidden`: a printed CV should not advertise
+that a second version of itself exists.
+
+### Placeholder numbers
+
+Both cuts carry `XX` where a figure belongs and I did not have one. They are
+meant to be filled in, and they are deliberately ugly so that no draft goes out
+with an invented metric on it. Find every one before sending a CV anywhere:
+
+```bash
+grep -n 'XX' content/pages/cv-*.mdx
+```
+
+The committed PDFs are rendered from these pages, so they are stale until both
+the placeholders are replaced and the PDFs are regenerated.
 
 ### Regenerating the PDFs
 

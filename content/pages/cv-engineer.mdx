@@ -1,7 +1,7 @@
 ---
 title: CV
 summary: Nine years building software, most of it security products. Event-driven services on AWS, and the API on top of them.
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 ## Experience
@@ -10,44 +10,46 @@ updated: 2026-12-23
 
 Founder and engineer. July 2025 to now. Tel Aviv, remote.
 
-- Build production full-stack applications end to end, from first wireframe to deployed service: several products rather than one platform, shaped as monoliths or as microservices depending on what each one needs.
-- Ship TypeScript throughout, with Next.js and React on the front, Node.js services behind and a native iOS client in Swift, on shared typed packages so one contract serves web, mobile and backend.
-- Run the design as well as the build, from Figma file to design system to the components that implement it.
-- Own the AWS infrastructure for each engagement: EKS, S3, SQS, SNS and SES, with the deployment pipelines in front of them.
+- Build and ship full-stack products end to end, XX of them so far across XX engagements, each one from the first wireframe to a deployed service.
+- Write TypeScript across the whole stack: Next.js and React on the web, Node.js services behind them, a native iOS client in Swift, all on shared typed packages so one contract serves web, mobile and backend.
+- Shape each product as a monolith or as microservices on what it needs rather than on a house style.
+- Own the AWS account for each engagement: EKS for workloads, S3 for storage, SQS and SNS for messaging, SES for mail, with CI/CD pipelines in front of them.
+- Run the design as well as the build, from the Figma file to the design system to the components that implement it.
 
 ### Team Cymru, which acquired Amplicy
 
 Software Engineering Team Lead. November 2023 to June 2025. Tel Aviv, remote.
 
-- Led the team that owned [Pure Signal Orbit](https://www.team-cymru.com/press-releases/team-cymru-announces-pure-signal-tm-orbit-a-new-attack-surface-management-solution-to-transform-the-way-organizations-manage-digital-business-risk), Team Cymru's external attack surface management platform, holding architecture across roughly thirty microservices, the hardest parts of the codebase, and production incidents.
-- Ran the delivery cycle end to end: sprint planning, estimation, and the Jira breakdown that turned a feature into chunks of work the team could pick up and finish.
-- Coordinated with product, design, QA and the US teams through Agile cycles, and reported progress and risk to the executive team.
-- Grew the team to fifteen and hired most of it directly, through referrals and outreach rather than a pipeline.
+- Led the team of fifteen that owned [Pure Signal Orbit](https://www.team-cymru.com/press-releases/team-cymru-announces-pure-signal-tm-orbit-a-new-attack-surface-management-solution-to-transform-the-way-organizations-manage-digital-business-risk): roughly thirty event-driven microservices on EKS, talking over SQS and SNS, a database per service on MongoDB, serving XX enterprise customers.
+- Held architecture across those services, the hardest parts of the codebase, and production incidents on a XX-person on-call rotation.
+- Ran the delivery cycle end to end, sprint planning through estimation to the Jira breakdown. Sprint commitments met went from XX% to XX% over XX sprints.
+- Grew the team from XX to fifteen and hired most of it directly, through referrals and outreach rather than a pipeline.
+- Coordinated with product, design, QA and the US teams, and reported progress and risk to the executive team.
 
 ### Team Cymru
 
 Senior Full Stack Engineer. November 2021 to November 2023. Ramat Gan, hybrid.
 
-- Built the production-grade public API that opened the platform to enterprise customers: resource design, per-customer keys, throttling, versioning, published documentation, and a web console for exercising calls against a live key.
-- Took over the product's entire design system when the designer left, reorganised the Figma files behind it, and carried features from idea to polished, shipped screen.
-- Rebuilt the frontend for speed, accessibility and responsive behaviour across devices, work most products of that period skipped.
-- Introduced shared TypeScript types and shared packages across the frontend, the backend and roughly thirty microservices, so a contract change broke the build instead of production.
-- Cut deployment of roughly thirty microservices from forty-five minutes to under ten, moving the repository onto pnpm workspaces and rebuilding the CI/CD pipeline around what had actually changed.
-- Reduced new-engineer setup from fifteen to thirty minutes of local MongoDB, VPN, login and two-factor to a single command, moving database management to MongoDB Atlas on an instance QA shared.
-- Made the whole cloud environment reproducible from CloudFormation, so an environment could be rebuilt from the repository rather than from anybody's memory.
-- Built the QA automation from nothing: Playwright and Cypress end-to-end suites alongside Jest unit tests, run on every pipeline.
-- Improved observability: structured logging moved off self-hosted Elasticsearch to Logz.io, with alerting and an on-call rotation behind PagerDuty.
-- Implemented authentication flows and role-based access control in-house across the application, the public API and the back office, each with its own way in to the same services.
-- Profiled and optimised backend query performance on MongoDB.
-- Built the internal back office and a staging environment before either was asked for: support, QA and sales came to use them daily, and sales could demo against real data without touching production.
+- Built the public API that opened the platform to enterprise customers: REST resource design, per-customer keys, rate limiting at XX requests per minute, versioning, OpenAPI documentation, and a web console for running calls against a live key.
+- Introduced shared TypeScript types and packages across the frontend, the backend and roughly thirty microservices, so a contract change broke the build instead of production.
+- Cut deployment of those thirty services from forty-five minutes to under ten, moving the repository onto pnpm workspaces and rebuilding the Jenkins pipeline to run only what had actually changed.
+- Reduced new-engineer setup from XX hours to a single command, moving local MongoDB to Atlas on a shared QA instance and dropping the VPN, login and two-factor steps.
+- Made the cloud environment reproducible from CloudFormation, so any environment could be rebuilt from the repository rather than from somebody's memory.
+- Built the QA automation from nothing: Playwright and Cypress end-to-end suites alongside Jest unit tests, XX tests on every pipeline run, coverage from XX% to XX%.
+- Moved structured logging off self-hosted Elasticsearch to Logz.io, with alerting and an on-call rotation behind PagerDuty. Time to detect a production fault fell from XX to XX minutes.
+- Profiled and rewrote the heaviest MongoDB queries, taking p95 response time from XXX ms to XX ms with compound indexes and reworked aggregation pipelines.
+- Implemented authentication and role-based access control in-house across the application, the public API and the back office, each with its own way in to the same services.
+- Took over the product's design system when the designer left, reorganised the Figma files behind it, and carried features from idea to shipped screen.
+- Rebuilt the frontend for speed, accessibility and responsive behaviour, taking Lighthouse performance from XX to XX.
+- Built the internal back office and a staging environment before either was asked for. Support, QA and sales used them daily, and sales could demo against real data without touching production.
 
 ### Amplicy
 
 Full Stack Engineer. May 2021 to November 2021. Tel Aviv and Ramat Gan.
 
-- Second engineer at a six-person company building external attack surface management: discover everything an organisation has exposed to the internet, then report what is wrong with it.
-- Built the product on event-driven microservices on AWS, each service owning its own database, packaged with Docker, run on Kubernetes through EKS and communicating over SQS and SNS.
-- Delivered across the stack, from the React application down to the services and the AWS infrastructure beneath them.
+- Second engineer at a six-person company building external attack surface management: find everything an organisation has exposed to the internet, then report what is wrong with it.
+- Built the product on event-driven microservices on AWS, a database per service, packaged with Docker, run on Kubernetes through EKS and communicating over SQS and SNS.
+- Delivered across the stack, from the React application down to the services and the AWS infrastructure under them.
 - Rebuilt the company's marketing site over a weekend, unasked, because it did not match the product behind it.
 - Stayed through the acquisition by Team Cymru, which folded the product into Pure Signal Orbit.
 
@@ -55,15 +57,16 @@ Full Stack Engineer. May 2021 to November 2021. Tel Aviv and Ramat Gan.
 
 Full Stack Engineer. February 2019 to March 2021. Tel Aviv.
 
-- Led a team of five building a decentralised payments application.
+- Led a team of five building a decentralised payments application on XX, with XX on the front and XX services behind it.
+- Shipped XX, handling XX transactions a XX.
 
 ## Stack
 
 - **Languages:** TypeScript, JavaScript, Python, Swift
 - **Frontend:** React, Next.js, Redux, Angular, Tailwind, SCSS, design systems, accessibility, Figma
-- **Backend:** Node.js, Express, event-driven microservices, database per service, public APIs, authentication and role-based access control
-- **Data:** MongoDB, MongoDB Atlas, query optimisation
-- **Infrastructure:** AWS (EKS, S3, SQS, SNS, SES), Kubernetes, Docker, CloudFormation, CI/CD, pnpm monorepos, Vite, Git
+- **Backend:** Node.js, Express, event-driven microservices, database per service, REST APIs, OpenAPI, authentication and role-based access control
+- **Data:** MongoDB, MongoDB Atlas, aggregation pipelines, index and query optimisation
+- **Infrastructure:** AWS (EKS, S3, SQS, SNS, SES), Kubernetes, Docker, CloudFormation, Jenkins, CI/CD, pnpm monorepos, Vite, Git
 - **Testing:** Playwright, Cypress, Jest
 - **Operations:** Logz.io, PagerDuty, staging and release environments, on-call
 - **Practice:** Agile sprint cycles, estimation, Jira, code review, interviewing and hiring, technical documentation

@@ -6,22 +6,42 @@ import { type CvVariant, cvVariantList } from "@/lib/cv";
 import { renderMdx } from "@/lib/mdx";
 
 /**
- * The pointer to the other cut. A sentence, not a control: each cut is its own
- * URL, so moving between them is a navigation that survives a reload and works
- * with JavaScript off. A segmented control would also have been the only piece
- * of app furniture on a site otherwise made of text. Both cuts word this line
- * to the same length, so switching does not move the page under the reader.
+ * The switch between the two cuts, as tabs rather than a sentence: a reader
+ * who does not already know there are two versions will not find out from a
+ * line of prose, and the whole point of writing it twice is that they choose.
+ *
+ * Still two URLs and two plain links, so it survives a reload and works with
+ * JavaScript off. Both tabs are always drawn, in the same order, hard against
+ * the right edge of the column: the strip does not move or change width when
+ * you switch, so the page does not shift under the reader. The current cut is
+ * the one in full ink with the heavier underline; the other is muted.
  */
 function CvSwitch({ current }: { current: CvVariant }) {
-  const other = cvVariantList.find((variant) => variant.slug !== current.slug);
-  if (!other) return null;
-
   return (
-    <p className="mt-5 max-w-[34rem] text-[0.9375rem] text-ink-subtle print:hidden">
-      {current.switchLabel} cut.{" "}
-      <Link href={other.path}>Read the {other.switchLabel.toLowerCase()} one</Link>{" "}
-      instead.
-    </p>
+    <nav
+      aria-label="CV version"
+      className="mt-6 flex justify-end gap-6 text-[0.9375rem] print:hidden"
+    >
+      {cvVariantList.map((variant) =>
+        variant.slug === current.slug ? (
+          <span
+            key={variant.slug}
+            aria-current="page"
+            className="text-ink underline decoration-signal decoration-2 underline-offset-[6px]"
+          >
+            {variant.switchLabel}
+          </span>
+        ) : (
+          <Link
+            key={variant.slug}
+            href={variant.path}
+            className="text-ink-subtle underline-offset-[6px]"
+          >
+            {variant.switchLabel}
+          </Link>
+        ),
+      )}
+    </nav>
   );
 }
 
