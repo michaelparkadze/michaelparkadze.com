@@ -10,25 +10,64 @@ import { renderMdx } from "@/lib/mdx";
  * state: it is the one native control that opens and closes without
  * JavaScript, which keeps this page server-rendered like the rest of the site.
  *
- * The PDF is the committed file for attaching to an application. The Markdown
- * is generated from the same MDX the page renders, for anyone pasting it into
- * a form or an applicant tracking system rather than reading it.
+ * The panel hangs from the right edge, because the control sits at the right
+ * edge of the row and a panel opening leftwards from there would run off the
+ * column. Each row says what the format is for, since "PDF or Markdown" is a
+ * question about what you are about to do with it rather than about the file.
  */
 function CvDownload({ variant }: { variant: CvVariant }) {
   return (
     <details className="group relative">
-      <summary className="cursor-pointer list-none text-ink-subtle underline underline-offset-[6px] marker:content-none hover:text-signal [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center gap-1.5 text-ink-subtle underline decoration-transparent underline-offset-[6px] transition-colors group-open:text-ink hover:text-signal hover:decoration-current [&::-webkit-details-marker]:hidden">
         Download
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 10 6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="h-[0.375rem] w-[0.625rem] transition-transform duration-200 group-open:-rotate-180"
+        >
+          <path d="M1 1l4 4 4-4" />
+        </svg>
       </summary>
-      <div className="absolute left-0 top-full z-10 mt-3 flex min-w-[9rem] flex-col gap-2 border border-rule bg-paper px-4 py-3">
-        <a href={variant.pdf} download>
-          PDF
-        </a>
-        <a href={variant.markdown} download={variant.markdownFile}>
-          Markdown
-        </a>
+
+      <div className="absolute right-0 top-full z-10 mt-3 min-w-[13.5rem] overflow-hidden rounded-[3px] border border-rule bg-paper py-1 shadow-[0_6px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.45)]">
+        <CvDownloadItem href={variant.pdf} label="PDF" note="To attach" />
+        <CvDownloadItem
+          href={variant.markdown}
+          download={variant.markdownFile}
+          label="Markdown"
+          note="To paste"
+        />
       </div>
     </details>
+  );
+}
+
+/** One row of the download menu: the format, and what you would use it for. */
+function CvDownloadItem({
+  href,
+  download,
+  label,
+  note,
+}: {
+  href: string;
+  download?: string;
+  label: string;
+  note: string;
+}) {
+  return (
+    <a
+      href={href}
+      download={download ?? true}
+      className="flex items-baseline justify-between gap-6 px-4 py-2 text-ink no-underline transition-colors hover:bg-paper-sunk hover:text-ink"
+    >
+      {label}
+      <span className="text-[0.8125rem] text-ink-subtle">{note}</span>
+    </a>
   );
 }
 
@@ -91,8 +130,8 @@ export async function CvPage({ variant }: { variant: CvVariant }) {
         * reading on the right. Both are print:hidden, so a printed CV does not
         * advertise that a second version of itself exists. */}
       <div className="mt-6 flex items-baseline justify-between text-[0.9375rem] print:hidden">
-        <CvDownload variant={variant} />
         <CvSwitch current={variant} />
+        <CvDownload variant={variant} />
       </div>
 
       <div className="prose mt-10">{content}</div>

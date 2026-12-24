@@ -128,10 +128,12 @@ tabs are always drawn: the current cut is in full ink with a heavier underline,
 the other is muted. They are plain links to two URLs, so the switch survives a
 reload and works with JavaScript off.
 
-Download sits on the same row, on the left. It is a `<details>` rather than a
-menu built from state, because that is the one native control that opens and
-closes without JavaScript, and `components/photos.tsx` is meant to stay the
-only client component on the site. It offers two things:
+The cuts sit on the left of that row and Download on the right. Download is a
+`<details>` rather than a menu built from state, because that is the one native
+control that opens and closes without JavaScript, and `components/photos.tsx`
+is meant to stay the only client component on the site. The panel hangs from
+the right edge, since one opening leftwards from a right-aligned control would
+run off the column. It offers two things:
 
 | Format | Where it comes from |
 | --- | --- |
@@ -144,6 +146,12 @@ system rather than reading it. Both routes are `force-static` and send a
 `michael-parkadze-cv-leadership.md` rather than as the route name. Because they
 are built from the same MDX the page renders, they cannot drift from the page
 the way the committed PDFs can.
+
+Each row names the format and what it is for, because choosing between PDF and
+Markdown is a question about what you are about to do with the file rather than
+about the file. The one tradeoff of using `<details>`: the panel closes on a
+second click of Download, not on a click elsewhere on the page. Closing on an
+outside click needs a listener, and therefore a client component.
 
 The tabs and the download are `print:hidden`: a printed CV should not advertise
 that a second version of itself exists.
