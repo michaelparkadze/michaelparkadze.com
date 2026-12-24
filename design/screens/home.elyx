@@ -1,0 +1,577 @@
+import "design/tokens/colors.elyx" as tokens
+import "components/shell.tsx" as shell
+import "components/covers.tsx" as covers
+import "components/site-footer.tsx" as footer
+
+desktop = frame {
+  meta: {code: "app/page.tsx#HomePage"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: .auto,
+  layout: {stack: {direction: .column, align-items: .stretch}},
+  fill: tokens.colors.paper,
+  children: [dMain, dFooter],
+
+  dMain = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, align-items: .center}},
+    padding: [112px, 0px, 0px],
+    children: dColumn,
+
+    dColumn = frame {
+      width: 608px,
+      height: .auto,
+      layout: {stack: {direction: .column, align-items: .stretch}},
+      padding: [0px, 24px],
+      children: [dName, dIntro, dNotes, dBlog, dMusic, dConnect],
+
+      dName = text {
+        width: 100%,
+        fill: tokens.colors.ink,
+        contents: "Michael Parkadze",
+        font-size: 17,
+        font-family: "Instrument Sans",
+        line-height: 1.6,
+        letter-spacing: -2%
+      }
+
+      dIntro = frame {
+        width: 100%,
+        height: .auto,
+        layout: {
+          stack: {direction: .column, align-items: .stretch, item-gap: 16px}
+        },
+        padding: [24px, 0px, 0px],
+        children: [dIntro1, dIntro2, dIntro3],
+
+        dIntro1 = text {
+          width: 100%,
+          max-width: 544px,
+          fill: tokens.colors.ink-muted,
+          subrange: {range: [97, 105], underline: .single},
+          contents: "I’m an engineer and founder. I work on engineering at a stealth cybersecurity startup, and I run Gridline.",
+          font-size: 17,
+          font-family: "Instrument Sans",
+          line-height: 1.6
+        }
+
+        dIntro2 = text {
+          width: 100%,
+          max-width: 544px,
+          fill: tokens.colors.ink-muted,
+          subrange: [
+            {range: [23, 33], underline: .single},
+            {range: [67, 72], underline: .single},
+            {range: [83, 90], underline: .single}
+          ],
+          contents: "Previously I worked at Team Cymru, where I led the team that owned Orbit, formerly Amplicy. Nine years of writing software, and a good chunk of it spent helping other people find their way in.",
+          font-size: 17,
+          font-family: "Instrument Sans",
+          line-height: 1.6
+        }
+
+        dIntro3 = text {
+          width: 100%,
+          max-width: 544px,
+          fill: tokens.colors.ink-muted,
+          subrange: {range: [144, 166], underline: .single},
+          contents: "Most of what I do comes down to making a complicated thing feel obvious. I’m married well above my level, a big music fan, and almost certainly playing too many games.",
+          font-size: 17,
+          font-family: "Instrument Sans",
+          line-height: 1.6
+        }
+      }
+
+      dNotes = frame {
+        width: 100%,
+        height: .auto,
+        layout: {
+          stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+        },
+        padding: [56px, 0px, 0px],
+        children: [dNotesLabel, dNotesGrid],
+
+        dNotesLabel = text {
+          width: 100%,
+          fill: tokens.colors.ink-subtle,
+          contents: "Notes",
+          font-size: 13,
+          font-family: "Instrument Sans",
+          line-height: 1.6
+        }
+
+        dNotesGrid = frame {
+          width: 100%,
+          height: .auto,
+          layout: {
+            grid: {
+              columns: [1fr, 1fr],
+              rows: [.auto, .auto],
+              flow: .column,
+              column-gap: 40px,
+              row-gap: 8px
+            }
+          },
+          children: [dNote1, dNote2, dNote3, dNote4],
+
+          dNote1 = text {
+            width: 100%,
+            fill: tokens.colors.ink,
+            contents: "Deadlines, process and people",
+            font-size: 17,
+            font-family: "Instrument Sans",
+            line-height: 1.6,
+            underline: .single
+          }
+
+          dNote2 = text {
+            width: 100%,
+            fill: tokens.colors.ink,
+            contents: "Setting up a new Mac",
+            font-size: 17,
+            font-family: "Instrument Sans",
+            line-height: 1.6,
+            underline: .single
+          }
+
+          dNote3 = text {
+            width: 100%,
+            fill: tokens.colors.ink,
+            contents: "Things I believe",
+            font-size: 17,
+            font-family: "Instrument Sans",
+            line-height: 1.6,
+            underline: .single
+          }
+
+          dNote4 = text {
+            width: 100%,
+            fill: tokens.colors.ink,
+            contents: "Things I can't live without",
+            font-size: 17,
+            font-family: "Instrument Sans",
+            line-height: 1.6,
+            underline: .single
+          }
+        }
+      }
+
+      dBlog = frame {
+        width: 100%,
+        height: .auto,
+        layout: {
+          stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+        },
+        padding: [56px, 0px, 0px],
+        children: [dBlogLabel, dBlogList],
+
+        dBlogLabel = text {
+          width: 100%,
+          fill: tokens.colors.ink-subtle,
+          contents: "Blog",
+          font-size: 13,
+          font-family: "Instrument Sans",
+          line-height: 1.6
+        }
+
+        dBlogList = frame {
+          width: 100%,
+          height: .auto,
+          layout: {
+            stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+          },
+          children: [dPost1, dPost2],
+
+          dPost1 = frame : shell.Row {
+            props: {
+              href: "/blog/team-cymru",
+              meta: "18 Dec 2026",
+              note: "Arriving through an acquisition that never quite finished, doing the work nobody asked for, leading the team that owned the product, and losing a colleague.",
+              title: "Four years at Team Cymru"
+            },
+            width: 100%
+          }
+
+          dPost2 = frame : shell.Row {
+            props: {
+              href: "/blog/amplicy",
+              meta: "17 Dec 2026",
+              note: "My first startup. How I talked my way into it, what it actually taught me, and the partnership email that turned into an acquisition.",
+              title: "Seven months at Amplicy"
+            },
+            width: 100%
+          }
+        }
+      }
+
+      dMusic = frame {
+        width: 100%,
+        height: .auto,
+        layout: {
+          stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+        },
+        padding: [56px, 0px, 0px],
+        children: [dMusicLabel, dMusicText, dCoversWrap],
+
+        dMusicLabel = text {
+          width: 100%,
+          fill: tokens.colors.ink-subtle,
+          contents: "Music",
+          font-size: 13,
+          font-family: "Instrument Sans",
+          line-height: 1.6
+        }
+
+        dMusicText = text {
+          width: 100%,
+          max-width: 544px,
+          fill: tokens.colors.ink-muted,
+          subrange: {range: [45, 52], underline: .single},
+          contents: "I play guitar. Two of them made it as far as YouTube.",
+          font-size: 17,
+          font-family: "Instrument Sans",
+          line-height: 1.6
+        }
+
+        dCoversWrap = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {direction: .column, align-items: .stretch}},
+          padding: [4px, 0px, 0px],
+          children: dCovers,
+
+          dCovers = frame : covers.Covers {
+            width: 100%,
+            height: 183px
+          }
+        }
+      }
+
+      dConnect = frame {
+        width: 100%,
+        height: .auto,
+        layout: {
+          stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+        },
+        padding: [56px, 0px, 0px],
+        children: [dConnectLabel, dConnectText, dConnectLinks],
+
+        dConnectLabel = text {
+          width: 100%,
+          fill: tokens.colors.ink-subtle,
+          contents: "Connect",
+          font-size: 13,
+          font-family: "Instrument Sans",
+          line-height: 1.6
+        }
+
+        dConnectText = text {
+          width: 100%,
+          max-width: 544px,
+          fill: tokens.colors.ink-muted,
+          subrange: {range: [12, 32], underline: .single},
+          contents: "Reach me at michael@parkadze.com.",
+          font-size: 17,
+          font-family: "Instrument Sans",
+          line-height: 1.6
+        }
+
+        dConnectLinks = frame {
+          width: 100%,
+          height: .auto,
+          layout: {stack: {item-gap: 20px, wrap: .true, line-gap: 8px}},
+          children: [dGitHub, dLinkedIn, dSteam],
+
+          dGitHub = text {
+            fill: tokens.colors.ink,
+            contents: "GitHub",
+            font-size: 17,
+            font-family: "Instrument Sans",
+            line-height: 1.6,
+            underline: .single
+          }
+
+          dLinkedIn = text {
+            fill: tokens.colors.ink,
+            contents: "LinkedIn",
+            font-size: 17,
+            font-family: "Instrument Sans",
+            line-height: 1.6,
+            underline: .single
+          }
+
+          dSteam = text {
+            fill: tokens.colors.ink,
+            contents: "Steam",
+            font-size: 17,
+            font-family: "Instrument Sans",
+            line-height: 1.6,
+            underline: .single
+          }
+        }
+      }
+    }
+  }
+
+  dFooter = frame : footer.SiteFooter {
+    width: 100%
+  }
+}
+
+mobile = frame {
+  meta: {code: "app/page.tsx#HomePage"},
+  left: 1728px,
+  top: 0px,
+  width: 375px,
+  height: .auto,
+  layout: {stack: {direction: .column, align-items: .stretch}},
+  fill: tokens.colors.paper,
+  children: [mMain, mFooter],
+
+  mMain = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, align-items: .stretch}},
+    padding: [80px, 24px, 0px],
+    children: [mName, mIntro, mNotes, mBlog, mMusic, mConnect],
+
+    mName = text {
+      width: 100%,
+      fill: tokens.colors.ink,
+      contents: "Michael Parkadze",
+      font-size: 17,
+      font-family: "Instrument Sans",
+      line-height: 1.6,
+      letter-spacing: -2%
+    }
+
+    mIntro = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 16px}
+      },
+      padding: [24px, 0px, 0px],
+      children: [mIntro1, mIntro2, mIntro3],
+
+      mIntro1 = text {
+        width: 100%,
+        fill: tokens.colors.ink-muted,
+        subrange: {range: [97, 105], underline: .single},
+        contents: "I’m an engineer and founder. I work on engineering at a stealth cybersecurity startup, and I run Gridline.",
+        font-size: 17,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      mIntro2 = text {
+        width: 100%,
+        fill: tokens.colors.ink-muted,
+        subrange: [
+          {range: [23, 33], underline: .single},
+          {range: [67, 72], underline: .single},
+          {range: [83, 90], underline: .single}
+        ],
+        contents: "Previously I worked at Team Cymru, where I led the team that owned Orbit, formerly Amplicy. Nine years of writing software, and a good chunk of it spent helping other people find their way in.",
+        font-size: 17,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      mIntro3 = text {
+        width: 100%,
+        fill: tokens.colors.ink-muted,
+        subrange: {range: [144, 166], underline: .single},
+        contents: "Most of what I do comes down to making a complicated thing feel obvious. I’m married well above my level, a big music fan, and almost certainly playing too many games.",
+        font-size: 17,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+    }
+
+    mNotes = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+      },
+      padding: [56px, 0px, 0px],
+      children: [mNotesLabel, mNotesList],
+
+      mNotesLabel = text {
+        width: 100%,
+        fill: tokens.colors.ink-subtle,
+        contents: "Notes",
+        font-size: 13,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      mNotesList = frame : shell.TitleList {
+        props: {
+          items: {
+            titles: "Deadlines, process and people|deadlines; Setting up a new Mac|new-mac; Things I believe|things-i-believe; Things I can't live without|things-i-cant-live-without"
+          }
+        },
+        width: 100%
+      }
+    }
+
+    mBlog = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+      },
+      padding: [56px, 0px, 0px],
+      children: [mBlogLabel, mBlogList],
+
+      mBlogLabel = text {
+        width: 100%,
+        fill: tokens.colors.ink-subtle,
+        contents: "Blog",
+        font-size: 13,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      mBlogList = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, align-items: .stretch}},
+        children: [mPost1, mPost2],
+
+        mPost1 = frame : shell.Row {
+          props: {
+            href: "/blog/team-cymru",
+            meta: "18 Dec 2026",
+            note: "Arriving through an acquisition that never quite finished, doing the work nobody asked for, leading the team that owned the product, and losing a colleague.",
+            title: "Four years at Team Cymru"
+          },
+          width: 100%
+        }
+
+        mPost2 = frame : shell.Row {
+          props: {
+            href: "/blog/amplicy",
+            meta: "17 Dec 2026",
+            note: "My first startup. How I talked my way into it, what it actually taught me, and the partnership email that turned into an acquisition.",
+            title: "Seven months at Amplicy"
+          },
+          width: 100%
+        }
+      }
+    }
+
+    mMusic = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+      },
+      padding: [56px, 0px, 0px],
+      children: [mMusicLabel, mMusicText, mCoversWrap],
+
+      mMusicLabel = text {
+        width: 100%,
+        fill: tokens.colors.ink-subtle,
+        contents: "Music",
+        font-size: 13,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      mMusicText = text {
+        width: 100%,
+        fill: tokens.colors.ink-muted,
+        subrange: {range: [45, 52], underline: .single},
+        contents: "I play guitar. Two of them made it as far as YouTube.",
+        font-size: 17,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      mCoversWrap = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, align-items: .stretch}},
+        padding: [4px, 0px, 0px],
+        children: mCovers,
+
+        mCovers = frame : covers.Covers {
+          width: 100%,
+          height: 449px
+        }
+      }
+    }
+
+    mConnect = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+      },
+      padding: [56px, 0px, 0px],
+      children: [mConnectLabel, mConnectText, mConnectLinks],
+
+      mConnectLabel = text {
+        width: 100%,
+        fill: tokens.colors.ink-subtle,
+        contents: "Connect",
+        font-size: 13,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      mConnectText = text {
+        width: 100%,
+        fill: tokens.colors.ink-muted,
+        subrange: {range: [12, 32], underline: .single},
+        contents: "Reach me at michael@parkadze.com.",
+        font-size: 17,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      mConnectLinks = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {item-gap: 20px, wrap: .true, line-gap: 8px}},
+        children: [mGitHub, mLinkedIn, mSteam],
+
+        mGitHub = text {
+          fill: tokens.colors.ink,
+          contents: "GitHub",
+          font-size: 17,
+          font-family: "Instrument Sans",
+          line-height: 1.6,
+          underline: .single
+        }
+
+        mLinkedIn = text {
+          fill: tokens.colors.ink,
+          contents: "LinkedIn",
+          font-size: 17,
+          font-family: "Instrument Sans",
+          line-height: 1.6,
+          underline: .single
+        }
+
+        mSteam = text {
+          fill: tokens.colors.ink,
+          contents: "Steam",
+          font-size: 17,
+          font-family: "Instrument Sans",
+          line-height: 1.6,
+          underline: .single
+        }
+      }
+    }
+  }
+
+  mFooter = frame : footer.SiteFooter {
+    width: 100%
+  }
+}

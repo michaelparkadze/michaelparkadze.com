@@ -1,0 +1,36 @@
+{
+  "name": "michaelparkadze.com",
+  "files": {
+    "include": [
+      ".",
+      ".next/dev/static/chunks/app_globals_css_bad6b30c._.single.css",
+      ".next/dev/static/chunks/[next]_internal_font_google_instrument_sans_4449849d_module_css_bad6b30c._.single.css",
+      ".next/dev/static/chunks/[next]_internal_font_google_jetbrains_mono_6b11738f_module_css_bad6b30c._.single.css",
+      ".next/dev/static/chunks/[next]_internal_font_google_caveat_c640a7d2_module_css_bad6b30c._.single.css"
+    ]
+  },
+  "assets": {
+    "include": [
+      "design/assets",
+      "public",
+      "app"
+    ]
+  },
+  "fonts": {
+    "include": [
+      "design/fonts"
+    ]
+  },
+  "code": {
+    "include": [
+      "components"
+    ]
+  },
+  "git": {
+    "flow": "relaxed"
+  },
+  "canvasColor": {
+    "file": "design/tokens/colors.elyx",
+    "token": "colors.paper"
+  }
+}

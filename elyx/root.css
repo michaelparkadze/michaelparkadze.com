@@ -1,0 +1,7 @@
+/* The variables app/layout.tsx puts on <html> through next/font. The faces
+   themselves come from the stylesheets root.tsx imports. */
+:root {
+  --font-instrument-sans: "Instrument Sans", "Instrument Sans Fallback";
+  --font-jetbrains-mono: "JetBrains Mono", "JetBrains Mono Fallback";
+  --font-caveat: "Caveat", "Caveat Fallback";
+}

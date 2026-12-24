@@ -1,0 +1,727 @@
+import "design/tokens/colors.elyx" as tokens
+import "components/shell.tsx" as shell
+
+current = frame {
+  doc: "/blog as app/blog/page.tsx renders it today: PageTop, one section per year, a Row per post with its summary, then the RSS link. Two real posts.",
+  left: 0px,
+  top: 0px,
+  width: 608px,
+  height: .auto,
+  layout: {stack: {direction: .column, align-items: .stretch}},
+  fill: tokens.colors.paper,
+  padding: [112px, 24px, 96px],
+  children: [currentTop, currentYears, currentRss],
+
+  currentTop = frame : shell.PageTop {
+    props: {
+      lede: "Longer pieces, written once and left alone. Mostly what building and running software has taught me.",
+      title: "Blog"
+    },
+    width: 100%
+  }
+
+  currentYears = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, align-items: .stretch}},
+    padding: [56px, 0px, 0px],
+    children: [currentYearLabel, currentList],
+
+    currentYearLabel = text {
+      width: 100%,
+      fill: tokens.colors.ink-subtle,
+      contents: "2026",
+      font-size: 13,
+      font-family: "Instrument Sans",
+      line-height: 1.6
+    }
+
+    currentList = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {direction: .column, align-items: .stretch}},
+      children: [currentRow1, currentRow2],
+
+      currentRow1 = frame : shell.Row {
+        props: {
+          href: "/blog/team-cymru",
+          meta: "18 Dec",
+          note: "Arriving through an acquisition that never quite finished, doing the work nobody asked for, leading the team that owned the product, and losing a colleague.",
+          title: "Four years at Team Cymru"
+        },
+        width: 100%
+      }
+
+      currentRow2 = frame : shell.Row {
+        props: {
+          href: "/blog/amplicy",
+          meta: "17 Dec",
+          note: "My first startup. How I talked my way into it, what it actually taught me, and the partnership email that turned into an acquisition.",
+          title: "Seven months at Amplicy"
+        },
+        width: 100%
+      }
+    }
+  }
+
+  currentRss = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, align-items: .stretch}},
+    padding: [56px, 0px, 0px],
+    children: currentRssLink,
+
+    currentRssLink = text {
+      fill: tokens.colors.ink,
+      contents: "Subscribe by RSS",
+      font-size: 15,
+      font-family: "Instrument Sans",
+      line-height: 1.6,
+      underline: .single
+    }
+  }
+}
+
+withSummaries = frame {
+  doc: "Alternative for about twenty posts over three years, keeping the summaries. Every title, date and summary is placeholder copy, not a real post.",
+  left: 960px,
+  top: 0px,
+  width: 608px,
+  height: .auto,
+  layout: {stack: {direction: .column, align-items: .stretch}},
+  fill: tokens.colors.paper,
+  padding: [112px, 24px, 96px],
+  children: [sumTop, sumYears, sumRss],
+
+  sumTop = frame : shell.PageTop {
+    props: {
+      lede: "Longer pieces, written once and left alone. Mostly what building and running software has taught me.",
+      title: "Blog"
+    },
+    width: 100%
+  }
+
+  sumYears = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, align-items: .stretch}},
+    padding: [56px, 0px, 0px],
+    children: [sumY2026, sumY2025, sumY2024],
+
+    sumY2026 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+      },
+      children: [sumY2026Label, sumList2026],
+
+      sumY2026Label = text {
+        width: 100%,
+        fill: tokens.colors.ink-subtle,
+        contents: "2026 (placeholder)",
+        font-size: 13,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      sumList2026 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, align-items: .stretch}},
+        children: [s01, s02, s03, s04, s05, s06, s07, s08],
+
+        s01 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-01",
+            meta: "15 Dec",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 01"
+          },
+          width: 100%
+        }
+
+        s02 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-02",
+            meta: "9 Dec",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 02"
+          },
+          width: 100%
+        }
+
+        s03 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-03",
+            meta: "2 Dec",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 03"
+          },
+          width: 100%
+        }
+
+        s04 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-04",
+            meta: "25 Nov",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 04"
+          },
+          width: 100%
+        }
+
+        s05 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-05",
+            meta: "14 Nov",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 05"
+          },
+          width: 100%
+        }
+
+        s06 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-06",
+            meta: "30 Oct",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 06"
+          },
+          width: 100%
+        }
+
+        s07 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-07",
+            meta: "12 Sep",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 07"
+          },
+          width: 100%
+        }
+
+        s08 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-08",
+            meta: "21 Aug",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 08"
+          },
+          width: 100%
+        }
+      }
+    }
+
+    sumY2025 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+      },
+      padding: [56px, 0px, 0px],
+      children: [sumY2025Label, sumList2025],
+
+      sumY2025Label = text {
+        width: 100%,
+        fill: tokens.colors.ink-subtle,
+        contents: "2025 (placeholder)",
+        font-size: 13,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      sumList2025 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, align-items: .stretch}},
+        children: [s09, s10, s11, s12, s13, s14, s15],
+
+        s09 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-09",
+            meta: "28 Jul",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 09"
+          },
+          width: 100%
+        }
+
+        s10 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-10",
+            meta: "9 Jul",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 10"
+          },
+          width: 100%
+        }
+
+        s11 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-11",
+            meta: "18 Jun",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 11"
+          },
+          width: 100%
+        }
+
+        s12 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-12",
+            meta: "2 May",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 12"
+          },
+          width: 100%
+        }
+
+        s13 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-13",
+            meta: "11 Apr",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 13"
+          },
+          width: 100%
+        }
+
+        s14 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-14",
+            meta: "19 Feb",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 14"
+          },
+          width: 100%
+        }
+
+        s15 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-15",
+            meta: "6 Jan",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 15"
+          },
+          width: 100%
+        }
+      }
+    }
+
+    sumY2024 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+      },
+      padding: [56px, 0px, 0px],
+      children: [sumY2024Label, sumList2024],
+
+      sumY2024Label = text {
+        width: 100%,
+        fill: tokens.colors.ink-subtle,
+        contents: "2024 (placeholder)",
+        font-size: 13,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      sumList2024 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, align-items: .stretch}},
+        children: [s16, s17, s18, s19, s20],
+
+        s16 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-16",
+            meta: "22 Nov",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 16"
+          },
+          width: 100%
+        }
+
+        s17 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-17",
+            meta: "3 Oct",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 17"
+          },
+          width: 100%
+        }
+
+        s18 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-18",
+            meta: "15 Aug",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 18"
+          },
+          width: 100%
+        }
+
+        s19 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-19",
+            meta: "27 Jun",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 19"
+          },
+          width: 100%
+        }
+
+        s20 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-20",
+            meta: "8 Mar",
+            note: "Placeholder summary: one or two sentences on what this post covers.",
+            title: "[Placeholder] Post 20"
+          },
+          width: 100%
+        }
+      }
+    }
+  }
+
+  sumRss = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, align-items: .stretch}},
+    padding: [56px, 0px, 0px],
+    children: sumRssLink,
+
+    sumRssLink = text {
+      fill: tokens.colors.ink,
+      contents: "Subscribe by RSS",
+      font-size: 15,
+      font-family: "Instrument Sans",
+      line-height: 1.6,
+      underline: .single
+    }
+  }
+}
+
+dense = frame {
+  doc: "Denser alternative for about twenty posts over three years: titles, dates and rules only, no summaries. Every title and date is placeholder copy.",
+  left: 1920px,
+  top: 0px,
+  width: 608px,
+  height: .auto,
+  layout: {stack: {direction: .column, align-items: .stretch}},
+  fill: tokens.colors.paper,
+  padding: [112px, 24px, 96px],
+  children: [denTop, denYears, denRss],
+
+  denTop = frame : shell.PageTop {
+    props: {
+      lede: "Longer pieces, written once and left alone. Mostly what building and running software has taught me.",
+      title: "Blog"
+    },
+    width: 100%
+  }
+
+  denYears = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, align-items: .stretch}},
+    padding: [56px, 0px, 0px],
+    children: [denY2026, denY2025, denY2024],
+
+    denY2026 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+      },
+      children: [denY2026Label, denList2026],
+
+      denY2026Label = text {
+        width: 100%,
+        fill: tokens.colors.ink-subtle,
+        contents: "2026 (placeholder)",
+        font-size: 13,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      denList2026 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, align-items: .stretch}},
+        children: [d01, d02, d03, d04, d05, d06, d07, d08],
+
+        d01 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-01",
+            meta: "15 Dec",
+            note: "",
+            title: "[Placeholder] Post 01"
+          },
+          width: 100%
+        }
+
+        d02 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-02",
+            meta: "9 Dec",
+            note: "",
+            title: "[Placeholder] Post 02"
+          },
+          width: 100%
+        }
+
+        d03 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-03",
+            meta: "2 Dec",
+            note: "",
+            title: "[Placeholder] Post 03"
+          },
+          width: 100%
+        }
+
+        d04 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-04",
+            meta: "25 Nov",
+            note: "",
+            title: "[Placeholder] Post 04"
+          },
+          width: 100%
+        }
+
+        d05 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-05",
+            meta: "14 Nov",
+            note: "",
+            title: "[Placeholder] Post 05"
+          },
+          width: 100%
+        }
+
+        d06 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-06",
+            meta: "30 Oct",
+            note: "",
+            title: "[Placeholder] Post 06"
+          },
+          width: 100%
+        }
+
+        d07 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-07",
+            meta: "12 Sep",
+            note: "",
+            title: "[Placeholder] Post 07"
+          },
+          width: 100%
+        }
+
+        d08 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-08",
+            meta: "21 Aug",
+            note: "",
+            title: "[Placeholder] Post 08"
+          },
+          width: 100%
+        }
+      }
+    }
+
+    denY2025 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+      },
+      padding: [56px, 0px, 0px],
+      children: [denY2025Label, denList2025],
+
+      denY2025Label = text {
+        width: 100%,
+        fill: tokens.colors.ink-subtle,
+        contents: "2025 (placeholder)",
+        font-size: 13,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      denList2025 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, align-items: .stretch}},
+        children: [d09, d10, d11, d12, d13, d14, d15],
+
+        d09 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-09",
+            meta: "28 Jul",
+            note: "",
+            title: "[Placeholder] Post 09"
+          },
+          width: 100%
+        }
+
+        d10 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-10",
+            meta: "9 Jul",
+            note: "",
+            title: "[Placeholder] Post 10"
+          },
+          width: 100%
+        }
+
+        d11 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-11",
+            meta: "18 Jun",
+            note: "",
+            title: "[Placeholder] Post 11"
+          },
+          width: 100%
+        }
+
+        d12 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-12",
+            meta: "2 May",
+            note: "",
+            title: "[Placeholder] Post 12"
+          },
+          width: 100%
+        }
+
+        d13 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-13",
+            meta: "11 Apr",
+            note: "",
+            title: "[Placeholder] Post 13"
+          },
+          width: 100%
+        }
+
+        d14 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-14",
+            meta: "19 Feb",
+            note: "",
+            title: "[Placeholder] Post 14"
+          },
+          width: 100%
+        }
+
+        d15 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-15",
+            meta: "6 Jan",
+            note: "",
+            title: "[Placeholder] Post 15"
+          },
+          width: 100%
+        }
+      }
+    }
+
+    denY2024 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {direction: .column, align-items: .stretch, item-gap: 12px}
+      },
+      padding: [56px, 0px, 0px],
+      children: [denY2024Label, denList2024],
+
+      denY2024Label = text {
+        width: 100%,
+        fill: tokens.colors.ink-subtle,
+        contents: "2024 (placeholder)",
+        font-size: 13,
+        font-family: "Instrument Sans",
+        line-height: 1.6
+      }
+
+      denList2024 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {stack: {direction: .column, align-items: .stretch}},
+        children: [d16, d17, d18, d19, d20],
+
+        d16 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-16",
+            meta: "22 Nov",
+            note: "",
+            title: "[Placeholder] Post 16"
+          },
+          width: 100%
+        }
+
+        d17 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-17",
+            meta: "3 Oct",
+            note: "",
+            title: "[Placeholder] Post 17"
+          },
+          width: 100%
+        }
+
+        d18 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-18",
+            meta: "15 Aug",
+            note: "",
+            title: "[Placeholder] Post 18"
+          },
+          width: 100%
+        }
+
+        d19 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-19",
+            meta: "27 Jun",
+            note: "",
+            title: "[Placeholder] Post 19"
+          },
+          width: 100%
+        }
+
+        d20 = frame : shell.Row {
+          props: {
+            href: "/blog/placeholder-20",
+            meta: "8 Mar",
+            note: "",
+            title: "[Placeholder] Post 20"
+          },
+          width: 100%
+        }
+      }
+    }
+  }
+
+  denRss = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, align-items: .stretch}},
+    padding: [56px, 0px, 0px],
+    children: denRssLink,
+
+    denRssLink = text {
+      fill: tokens.colors.ink,
+      contents: "Subscribe by RSS",
+      font-size: 15,
+      font-family: "Instrument Sans",
+      line-height: 1.6,
+      underline: .single
+    }
+  }
+}
