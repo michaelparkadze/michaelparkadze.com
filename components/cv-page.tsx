@@ -3,22 +3,29 @@ import { notFound } from "next/navigation";
 import { PageTop, Shell } from "@/components/shell";
 import { formatDate, getPage } from "@/lib/content";
 import { type CvVariant, cvVariantList } from "@/lib/cv";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { renderMdx } from "@/lib/mdx";
 
 /**
- * The two ways to take the CV away. A <details> rather than a menu built from
- * state: it is the one native control that opens and closes without
- * JavaScript, which keeps this page server-rendered like the rest of the site.
+ * The two ways to take the CV away, as a menu rather than two links: which one
+ * you want depends on what you are about to do with the file, so the rows say
+ * that rather than only naming the format.
  *
- * The panel hangs from the right edge, because the control sits at the right
- * edge of the row and a panel opening leftwards from there would run off the
- * column. Each row says what the format is for, since "PDF or Markdown" is a
- * question about what you are about to do with it rather than about the file.
+ * Built on `components/ui/dropdown-menu.tsx`, which is Base UI underneath, so
+ * the panel closes on an outside click or Escape, the rows take arrow keys,
+ * and focus returns to the trigger on close. Each row renders as the anchor it
+ * needs to be, which keeps the download a plain link: right-click and "save
+ * link as" still work, and so does the keyboard.
  */
 function CvDownload({ variant }: { variant: CvVariant }) {
   return (
-    <details className="group relative">
-      <summary className="flex cursor-pointer list-none items-center gap-1.5 text-ink-subtle underline decoration-transparent underline-offset-[6px] transition-colors group-open:text-ink hover:text-signal hover:decoration-current [&::-webkit-details-marker]:hidden">
+    <DropdownMenu>
+      <DropdownMenuTrigger className="group flex cursor-pointer items-center gap-1.5 text-ink-subtle outline-none transition-colors hover:text-signal focus-visible:text-signal data-popup-open:text-ink">
         Download
         <svg
           aria-hidden="true"
@@ -28,46 +35,27 @@ function CvDownload({ variant }: { variant: CvVariant }) {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="h-[0.375rem] w-[0.625rem] transition-transform duration-200 group-open:-rotate-180"
+          className="h-[0.375rem] w-[0.625rem] transition-transform duration-200 group-data-popup-open:-rotate-180"
         >
           <path d="M1 1l4 4 4-4" />
         </svg>
-      </summary>
+      </DropdownMenuTrigger>
 
-      <div className="absolute right-0 top-full z-10 mt-3 min-w-[13.5rem] overflow-hidden rounded-[3px] border border-rule bg-paper py-1 shadow-[0_6px_20px_rgba(0,0,0,0.08)] dark:shadow-[0_6px_20px_rgba(0,0,0,0.45)]">
-        <CvDownloadItem href={variant.pdf} label="PDF" note="To attach" />
-        <CvDownloadItem
-          href={variant.markdown}
-          download={variant.markdownFile}
-          label="Markdown"
-          note="To paste"
-        />
-      </div>
-    </details>
-  );
-}
-
-/** One row of the download menu: the format, and what you would use it for. */
-function CvDownloadItem({
-  href,
-  download,
-  label,
-  note,
-}: {
-  href: string;
-  download?: string;
-  label: string;
-  note: string;
-}) {
-  return (
-    <a
-      href={href}
-      download={download ?? true}
-      className="flex items-baseline justify-between gap-6 px-4 py-2 text-ink no-underline transition-colors hover:bg-paper-sunk hover:text-ink"
-    >
-      {label}
-      <span className="text-[0.8125rem] text-ink-subtle">{note}</span>
-    </a>
+      <DropdownMenuContent align="end" className="print:hidden">
+        <DropdownMenuItem render={<a href={variant.pdf} download />}>
+          PDF
+          <span className="text-[0.8125rem] text-ink-subtle">To attach</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          render={
+            <a href={variant.markdown} download={variant.markdownFile} />
+          }
+        >
+          Markdown
+          <span className="text-[0.8125rem] text-ink-subtle">To paste</span>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

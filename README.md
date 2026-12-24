@@ -128,12 +128,10 @@ tabs are always drawn: the current cut is in full ink with a heavier underline,
 the other is muted. They are plain links to two URLs, so the switch survives a
 reload and works with JavaScript off.
 
-The cuts sit on the left of that row and Download on the right. Download is a
-`<details>` rather than a menu built from state, because that is the one native
-control that opens and closes without JavaScript, and `components/photos.tsx`
-is meant to stay the only client component on the site. The panel hangs from
-the right edge, since one opening leftwards from a right-aligned control would
-run off the column. It offers two things:
+The cuts sit on the left of that row and Download on the right, as a menu built
+on `components/ui/dropdown-menu.tsx`. The panel hangs from the right edge,
+since one opening leftwards from a right-aligned control would run off the
+column. It offers two things:
 
 | Format | Where it comes from |
 | --- | --- |
@@ -149,9 +147,8 @@ the way the committed PDFs can.
 
 Each row names the format and what it is for, because choosing between PDF and
 Markdown is a question about what you are about to do with the file rather than
-about the file. The one tradeoff of using `<details>`: the panel closes on a
-second click of Download, not on a click elsewhere on the page. Closing on an
-outside click needs a listener, and therefore a client component.
+about the file. Each renders as the anchor it needs to be, so the rows stay
+real links: "save link as" and the keyboard both work.
 
 The tabs and the download are `print:hidden`: a printed CV should not advertise
 that a second version of itself exists.
@@ -168,6 +165,35 @@ grep -n 'XX' content/pages/cv-*.mdx
 
 The committed PDFs are rendered from these pages, so they are stale until both
 the placeholders are replaced and the PDFs are regenerated.
+
+### The dropdown, and shadcn
+
+`components/ui/dropdown-menu.tsx` came from shadcn's Base UI registry, not the
+Radix one:
+
+```bash
+pnpm dlx shadcn@latest init -b base -p nova
+pnpm dlx shadcn@latest add dropdown-menu
+```
+
+Base UI handles what a `<details>` cannot: an outside click and Escape close
+the panel, arrow keys move between rows, focus returns to the trigger, and the
+trigger and rows carry the right ARIA. It is the second client component on the
+site, after `components/photos.tsx`.
+
+**Do not re-run `init` without reading its diff.** It rewrote `app/globals.css`
+and `app/layout.tsx` here: it replaced Instrument Sans with Geist, pointed
+`--font-sans` at itself, applied `bg-background text-foreground` to `body` over
+the paper and ink tokens, set a border colour on `*`, added about thirty unused
+tokens, and redefined the `dark:` variant as `&:is(.dark *)`. That last one is
+the quiet one: this site switches on `prefers-color-scheme` and sets no `.dark`
+class, so every `dark:` utility on the site would have stopped working. Both
+files were reverted and only the component was kept, which is the part shadcn
+intends you to own.
+
+The component was then edited to use this site's tokens. Passing
+`--no-css-variables` is also a trap: it inlines raw values into class names and
+emits invalid classes such as `bg-oklch(1 0 0)`, which generate no CSS at all.
 
 ### Regenerating the PDFs
 
