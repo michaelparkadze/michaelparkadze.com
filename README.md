@@ -1,7 +1,28 @@
+<div align="center">
+
 # michaelparkadze.com
 
-Personal site: a blog, notes, and a CV. Next.js on the App Router, Tailwind v4,
-Markdown content on disk, deployed on Vercel.
+**A blog, notes, and a CV that prints properly.**
+
+[michaelparkadze.com](https://michaelparkadze.com)&nbsp; ·&nbsp;
+[Blog](https://michaelparkadze.com/blog)&nbsp; ·&nbsp;
+[Notes](https://michaelparkadze.com/notes)&nbsp; ·&nbsp;
+[CV](https://michaelparkadze.com/cv)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-087ea4?logo=react&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?logo=tailwindcss&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
+
+<img src=".github/assets/home-light.png" width="49%" alt="The home page in light mode">
+<img src=".github/assets/home-dark.png" width="49%" alt="The same page in dark mode">
+
+</div>
+
+One column, no theme toggle, no analytics, no cookie banner. Next.js on the App
+Router, Tailwind v4, Markdown on disk, and light or dark taken from the
+operating system. The writing is the feature; everything here exists to keep it
+legible and to get it out of the way.
 
 ## Running it
 
@@ -99,72 +120,93 @@ fifth off each end, which loses whoever is standing at the edge of a group.
 `wide` renders that print in a 16:9 frame instead, at roughly twice the
 width, and the strip still fits a phone.
 
-## The CV, in two cuts
+## The CV
 
-The same nine years, written twice, because a hiring manager reading for a lead
-and one reading for a senior engineer are looking for opposite evidence in the
-same history.
+One cut is published, at `/cv`, written for a senior engineer: what was built,
+what it ran on, and the numbers. A second cut written for leadership — scope,
+hiring, delivery, light on tools — is kept out of the repository under
+`.local/cv-leadership/`, which git ignores and Next does not build. That
+directory mirrors the paths its four files occupy here, and its own README says
+how to put them back.
 
-| File                              | URL               | Written for                                                   |
-| --------------------------------- | ----------------- | ------------------------------------------------------------- |
-| `content/pages/cv-engineer.mdx`   | `/cv`             | Senior engineer. What was built, what it ran on, the numbers.  |
-| `content/pages/cv-leadership.mdx` | `/cv/leadership`  | Leadership. Scope, hiring, delivery. Light on tools.           |
-
-The engineering cut is the default, so it holds the bare `/cv` and the bare
-`michael-parkadze-cv.pdf`, which is the file that gets attached to an
-application. `/cv/engineer` served it before and now redirects, in
+Everything that differs between cuts lives in `lib/cv.ts`: the route, the PDF,
+the page title, the word on its tab. Publishing the second cut again is a row
+in `cvVariants`, a `page.tsx` of five lines, a Markdown route and an MDX file.
+`/cv/engineer` served the engineering cut before and now redirects, in
 `next.config.ts`.
 
 Front matter is a page's: `title`, `summary`, `updated`, no `date` and no
 `draft`. Bump `updated` when the content changes; the page prints it at the
-bottom. Both render through `components/cv-page.tsx`, and everything that
-differs between them — route, PDF, tab title, the word on its tab — lives in
-`lib/cv.ts`. Adding a third cut is a row in `cvVariants`, a
-`page.tsx` of five lines, and an MDX file.
+bottom. Every cut renders through `components/cv-page.tsx`.
 
-The two cuts are switched with tabs under the lede, right-aligned so the strip
-sits in the same place on both pages and nothing moves when you switch. Both
-tabs are always drawn: the current cut is in full ink with a heavier underline,
-the other is muted. They are plain links to two URLs, so the switch survives a
-reload and works with JavaScript off.
+The strip of tabs that switches between cuts is drawn only when there is more
+than one, so a single published cut shows none at all and the tabs return on
+their own if a second comes back. They are plain links to separate URLs, so the
+switch survives a reload and works with JavaScript off.
 
-The cuts sit on the left of that row and Download on the right, as a menu built
-on `components/ui/dropdown-menu.tsx`. The panel hangs from the right edge,
-since one opening leftwards from a right-aligned control would run off the
-column. It offers two things:
+<div align="center">
+  <img src=".github/assets/cv-light.png" width="90%" alt="The CV page, with the download menu sitting on the first heading's line">
+</div>
 
-| Format | Where it comes from |
+### The download menu
+
+It sits hard right on the first heading's line rather than in a band of its
+own: it is something you do to the page, not a section of it. The menu and the
+body share one CSS grid cell, so the menu can overlay that line without being
+taken out of flow. It is deliberately not absolutely positioned — an absolute
+box with only `right` set is sized shrink-to-fit, and a browser that resolves
+that to the full column drops the menu's text onto the heading, which is
+exactly what Safari did.
+
+| Row | What it does |
 | --- | --- |
-| PDF | The committed file in `public/`, rendered from the print view. |
-| Markdown | `/cv.md` and `/cv/leadership.md`, generated from the MDX at build. |
+| PDF | Downloads the committed file in `public/`, rendered from the print view. |
+| Markdown | Downloads `/cv.md`, generated from the MDX at build. |
+| Copy as Markdown | Fetches the same route and writes it to the clipboard. |
 
-The Markdown is for anyone pasting the CV into a form or an applicant tracking
-system rather than reading it. Both routes are `force-static` and send a
-`content-disposition` filename, so they save as `michael-parkadze-cv.md` and
-`michael-parkadze-cv-leadership.md` rather than as the route name. Because they
-are built from the same MDX the page renders, they cannot drift from the page
-the way the committed PDFs can.
+Markdown is for anyone pasting the CV into a form or an applicant tracking
+system rather than reading it, and copying is the commoner case, which is why
+it has its own row: a file in the downloads folder is a detour on the way to a
+text box. The copy row keeps the menu open and reports `Copied` beside itself,
+because a copy otherwise leaves nothing on screen to show it worked. It needs a
+secure context, which is https in production and localhost in development.
 
-Each row names the format and what it is for, because choosing between PDF and
-Markdown is a question about what you are about to do with the file rather than
-about the file. Each renders as the anchor it needs to be, so the rows stay
-real links: "save link as" and the keyboard both work.
+The Markdown route is `force-static` and sends a `content-disposition`
+filename, so it saves as `michael-parkadze-cv.md` rather than as the route
+name. Because it is built from the same MDX the page renders, it cannot drift
+from the page the way the committed PDF can.
 
 The tabs and the download are `print:hidden`: a printed CV should not advertise
-that a second version of itself exists.
+that another version of itself exists.
 
-### Placeholder numbers
+### What a CV does on paper
 
-Both cuts carry `XX` where a figure belongs and I did not have one. They are
-meant to be filled in, and they are deliberately ugly so that no draft goes out
-with an invented metric on it. Find every one before sending a CV anywhere:
+The screen and the page want different documents, so the `@media print` block
+in `app/globals.css` rearranges rather than merely restyles.
+
+On screen the name is a small link home and `CV` is the page's heading, which
+is right for a web page and backwards for a document. In print the name becomes
+the title, the `CV` heading goes — a CV does not need to announce itself — and
+a contact line follows the summary: email, location, GitHub, LinkedIn. Those
+are real links, so they survive as clickable annotations in the PDF. The name
+deliberately is not one: a relative href would leave the PDF pointing at
+whatever origin happened to print it. `Elsewhere` is hidden instead of printed,
+because print strips the underline and its links would read as three bare
+words with no addresses.
+
+`@page` fixes the margins. Without it they come from whichever dialog does the
+printing, and the CV runs to a third page on the wider defaults.
+
+### Numbers
+
+Where a figure belongs and there is not one, the draft carries `XX` rather than
+an estimate. They are meant to be filled in, and they are deliberately ugly so
+that no draft goes out with an invented metric on it. The published cut has
+none left:
 
 ```bash
 grep -n 'XX' content/pages/cv-*.mdx
 ```
-
-The committed PDFs are rendered from these pages, so they are stale until both
-the placeholders are replaced and the PDFs are regenerated.
 
 ### The dropdown, and shadcn
 
@@ -195,11 +237,10 @@ The component was then edited to use this site's tokens. Passing
 `--no-css-variables` is also a trap: it inlines raw values into class names and
 emits invalid classes such as `bg-oklch(1 0 0)`, which generate no CSS at all.
 
-### Regenerating the PDFs
+### Regenerating the PDF
 
-Both pages share the print stylesheet in `app/globals.css`, and each has a
-committed PDF rendered from it. Committed files do not update themselves, so
-regenerate the one you changed.
+The page and the committed file are rendered from the same print stylesheet,
+but a committed file does not update itself, so regenerate it after editing.
 
 ```bash
 pnpm build && pnpm start &          # serves on :3000
@@ -208,17 +249,13 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 "$CHROME" --headless --disable-gpu --no-pdf-header-footer \
   --print-to-pdf="$PWD/public/michael-parkadze-cv.pdf" \
   http://localhost:3000/cv
-
-"$CHROME" --headless --disable-gpu --no-pdf-header-footer \
-  --print-to-pdf="$PWD/public/michael-parkadze-cv-leadership.pdf" \
-  http://localhost:3000/cv/leadership
 ```
 
-Cmd+P on either page and "Save as PDF" gives the same result by hand.
+Cmd+P on the page and "Save as PDF" gives the same two pages by hand, which is
+what fixing the margins in `@page` buys.
 
-The leadership cut lands on two pages and the engineering cut on three, the
-third being a full `Stack` section. Check after editing, because a last page
-holding nothing but `Elsewhere` is worse than cutting a bullet:
+It should come out at two pages. Check after editing, because a last page
+holding nothing but a heading is worse than cutting a bullet:
 
 ```bash
 pdftotext -layout public/michael-parkadze-cv.pdf - | less
@@ -238,6 +275,9 @@ app/                        routes, one directory per page
   feed.xml/route.ts         RSS 2.0, blog posts only
 components/shell.tsx        the single column, PageTop, Section, Row
 components/entry-article.tsx one article page, shared by both collections
+components/cv-page.tsx      one CV page: head, download menu, body
+components/cv-copy-markdown.tsx the clipboard row in that menu
+lib/cv.ts                   everything that differs between CV cuts
 lib/collections.ts          everything that differs between blog and notes
 lib/content.ts              reads and sorts the Markdown
 lib/entry-meta.ts           per-page titles, OG tags, canonical URLs
@@ -251,4 +291,7 @@ There is no theme toggle, and no JavaScript involved in the choice.
 
 ## Deployment
 
-Pushes to `main` deploy to production on Vercel. Pull requests get preview URLs.
+Built for Vercel: pushes to `main` deploy to production and pull requests get
+preview URLs, once the Vercel project is connected to this repository. Nothing
+in the repository arranges that, and no file here can — it is a setting on the
+Vercel project, under Settings → Git.
