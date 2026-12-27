@@ -3,6 +3,12 @@ export const site = {
   url: "https://michaelparkadze.com",
   description:
     "Engineer and founder. Nine years building software, most of it security products. Blog, notes, and CV.",
+  /**
+   * The line under the name on a social card, where the name is already the
+   * headline and repeating it wastes the only three seconds the card gets.
+   * Shorter than `description`, which is written for a search result.
+   */
+  tagline: "Engineer and founder in Tel Aviv. Blog, notes, and a CV.",
   email: "michael@parkadze.com",
   location: "Tel Aviv, Israel",
   links: {

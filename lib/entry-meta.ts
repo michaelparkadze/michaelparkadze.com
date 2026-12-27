@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { collections } from "./collections";
 import { getEntry, type Collection } from "./content";
+import { ogImage } from "./og";
 import { site } from "./site";
 
 export async function entryMetadata(
@@ -11,7 +12,7 @@ export async function entryMetadata(
   if (!entry) return {};
 
   const url = `${collections[collection].base}/${entry.slug}`;
-  const ogImage = `/og?title=${encodeURIComponent(entry.title)}`;
+  const card = ogImage(entry.title, entry.summary);
 
   return {
     title: entry.title,
@@ -27,13 +28,13 @@ export async function entryMetadata(
         ? new Date(entry.updated).toISOString()
         : undefined,
       authors: [site.url],
-      images: [{ url: ogImage, width: 1200, height: 630, alt: entry.title }],
+      images: [{ url: card, width: 1200, height: 630, alt: entry.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: entry.title,
       description: entry.summary,
-      images: [ogImage],
+      images: [card],
     },
   };
 }
@@ -50,7 +51,7 @@ export function indexMetadata(collection: Collection): Metadata {
       url: meta.base,
       images: [
         {
-          url: `/og?title=${encodeURIComponent(meta.title)}`,
+          url: ogImage(meta.title, meta.lede),
           width: 1200,
           height: 630,
           alt: meta.title,

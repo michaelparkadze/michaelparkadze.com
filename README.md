@@ -58,6 +58,6 @@ two collections work, the photo galleries, how the CV prints, how to regenerate
 its PDF, and a warning about re-running `shadcn init` on a project that has
 already been styled.
 
-Swap out `lib/site.ts`, empty `content/`, and the rest should follow. There is
-no licence file yet, so the code is mine by default — open an issue if you want
-that changed and I will put a proper one on it.
+Swap out `lib/site.ts`, empty `content/`, and the rest should follow. The code
+is MIT licensed, so you do not have to ask. The writing in `content/` and the
+photographs are mine and are not covered by it.

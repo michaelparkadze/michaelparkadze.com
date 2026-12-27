@@ -242,6 +242,37 @@ holding nothing but a heading is worse than cutting a bullet:
 pdftotext -layout public/michael-parkadze-cv.pdf - | less
 ```
 
+## Social cards
+
+`app/og/route.tsx` draws the 1200×630 image a link unfurls into on WhatsApp,
+Discord, Slack and the rest, through `next/og`. Every page sends two things to
+it, a title and the page's own one-line summary, via `ogImage()` in `lib/og.ts`:
+
+```
+/og?title=Four%20years%20at%20Team%20Cymru&subtitle=Arriving%20through...
+```
+
+The card leads with the name as a byline above the title, except on the home
+page, where the title *is* the name. There the byline is dropped and the line
+under the name is `site.tagline` instead, which is why that field exists
+separately from `site.description`: the description is written for a search
+result, the tagline for a card somebody glances at.
+
+Long summaries are cut by `fit()`, which lands the cut on the end of a sentence
+when one falls inside the limit and on a whole word otherwise. A fixed
+character count leaves the card ending mid-sentence with no full stop, which
+reads as a card that failed to load rather than one that was abridged.
+
+To look at one, run the site and fetch the route directly:
+
+```bash
+curl "http://localhost:3000/og?title=Hello&subtitle=A%20line%20under%20it" -o card.png
+```
+
+The `og:image` URL is absolute and built from `site.url`, so the cards only
+resolve once that domain does. Until then a link preview will come up blank
+even though the page itself loads fine on its `.vercel.app` address.
+
 ## Outbound links
 
 Gridline, GitHub, LinkedIn, YouTube and the Orbit announcement all live in

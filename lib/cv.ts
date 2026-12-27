@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { formatDate, getPage } from "./content";
+import { ogImage } from "./og";
 import { site } from "./site";
 
 /**
@@ -77,7 +78,7 @@ export function cvMetadata(variant: CvVariant, description: string): Metadata {
       url: variant.path,
       images: [
         {
-          url: `/og?title=${encodeURIComponent(variant.metaTitle)}`,
+          url: ogImage(variant.metaTitle, description),
           width: 1200,
           height: 630,
           alt: variant.metaTitle,
