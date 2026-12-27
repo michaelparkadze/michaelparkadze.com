@@ -31,12 +31,6 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   },
-  "elyx": {
-    "root": "./elyx/root.tsx#ElyxRoot",
-    "adapters": [
-      "./elyx/title-items.adapter.ts"
-    ]
-  },
   "pnpm": {
     "onlyBuiltDependencies": [
       "sharp"
