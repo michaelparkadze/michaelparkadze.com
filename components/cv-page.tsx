@@ -158,14 +158,12 @@ export async function CvPage({ variant }: { variant: CvVariant }) {
 
       {/* The download sits on the first heading's line, hard right, rather
         * than in a band of its own: it is something you do to the page, not a
-        * section of it. `.cv-body` drops that heading's usual space above so
-        * the two line up, and the menu is taken out of flow so it cannot push
-        * the prose around. It prints as nothing, which is why the wrapper
-        * keeps its own print margin rather than relying on the menu's. */}
+        * section of it. The menu and the body share one grid cell, so the menu
+        * overlays the line without being taken out of flow, and `.cv-body`
+        * drops that heading's usual space above so the two line up. It prints
+        * as nothing, which is why the wrapper keeps its own print margin. */}
       <div className="cv-body-wrap mt-12 print:mt-4">
-        {/* Nudged down so the menu's smaller text sits on the heading's
-          * baseline rather than riding above it. */}
-        <div className="absolute top-[3px] right-0 text-[0.9375rem] print:hidden">
+        <div className="cv-download text-[0.9375rem] print:hidden">
           <CvDownload variant={variant} />
         </div>
         <div className="cv-body prose">{content}</div>
