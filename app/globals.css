@@ -166,6 +166,20 @@
     line-height: 1.4;
   }
 
+  /* The CV's download menu sits on this heading's line, so the body opens at
+     the top of its container instead of below the space an h2 carries. */
+  .cv-body > h2:first-child {
+    margin-top: 0;
+  }
+
+  /* The box the download menu is positioned against. It has to be the width of
+     the prose column, not the page column, or the menu hangs off the right
+     edge of the text, so this max-width tracks the one on .prose above. */
+  .cv-body-wrap {
+    position: relative;
+    max-width: 34rem;
+  }
+
   /* The line directly under a role heading is its dates and location, which
      should sit behind the employer, not in front of it. */
   .prose h3 + p {
@@ -519,6 +533,12 @@ code[data-theme*=" "] span {
   .prose {
     max-width: none;
     margin-top: 1rem;
+  }
+
+  /* Nothing is positioned against it on paper, and the print measure is the
+     page, not the column. */
+  .cv-body-wrap {
+    max-width: none;
   }
 
   .prose p {

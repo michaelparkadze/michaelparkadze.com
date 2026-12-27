@@ -148,21 +148,28 @@ export async function CvPage({ variant }: { variant: CvVariant }) {
         &middot; <a href={site.links.linkedin}>{bare(site.links.linkedin)}</a>
       </p>
 
-      {/* One row: which cut you are reading on the left, what you can take
-        * away on the right. Both are print:hidden, so a printed CV does not
-        * advertise that another version of itself exists. With a single cut
-        * there is nothing to switch, so the download sits alone at the right
-        * rather than sliding over to fill an empty strip. */}
-      <div
-        className={`mt-6 flex items-baseline text-[0.9375rem] print:hidden ${
-          hasSwitch ? "justify-between" : "justify-end"
-        }`}
-      >
-        {hasSwitch ? <CvSwitch current={variant} /> : null}
-        <CvDownload variant={variant} />
-      </div>
+      {/* Only when there is more than one cut to switch between. Hidden in
+        * print, so a printed CV does not advertise another version of itself. */}
+      {hasSwitch ? (
+        <div className="mt-6 text-[0.9375rem] print:hidden">
+          <CvSwitch current={variant} />
+        </div>
+      ) : null}
 
-      <div className="prose mt-10">{content}</div>
+      {/* The download sits on the first heading's line, hard right, rather
+        * than in a band of its own: it is something you do to the page, not a
+        * section of it. `.cv-body` drops that heading's usual space above so
+        * the two line up, and the menu is taken out of flow so it cannot push
+        * the prose around. It prints as nothing, which is why the wrapper
+        * keeps its own print margin rather than relying on the menu's. */}
+      <div className="cv-body-wrap mt-12 print:mt-4">
+        {/* Nudged down so the menu's smaller text sits on the heading's
+          * baseline rather than riding above it. */}
+        <div className="absolute top-[3px] right-0 text-[0.9375rem] print:hidden">
+          <CvDownload variant={variant} />
+        </div>
+        <div className="cv-body prose">{content}</div>
+      </div>
 
       {page.updated ? (
         <p className="mt-6 text-[0.875rem] text-ink-subtle print:mt-2">
