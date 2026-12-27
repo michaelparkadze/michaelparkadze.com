@@ -18,25 +18,24 @@ export default async function HomePage() {
           <a href={site.links.gridline}>Gridline</a>.
         </p>
         <p>
-          Previously I worked at <Link href="/blog/team-cymru">Team Cymru</Link>,
-          where I led the team that owned{" "}
-          <a href={site.links.orbit}>Orbit</a>, formerly{" "}
-          <Link href="/blog/amplicy">Amplicy</Link>. Nine years of writing
-          software, and a good chunk of it spent helping other people find their
-          way in.
+          Previously I worked at <Link href="/blog/team-cymru">Team Cymru</Link>
+          , where I led the team that owned <a href={site.links.orbit}>Orbit</a>{" "}
+          (formerly <Link href="/blog/amplicy">Amplicy</Link>). Nine years of
+          writing software, and a good chunk of it spent helping other people
+          find their way in.
         </p>
         <p>
           Most of what I do comes down to making a complicated thing feel
           obvious. I&rsquo;m married well above my level, a big music fan, and
-          almost certainly{" "}
-          <a href={site.links.steam}>playing too many games</a>.
+          almost certainly <a href={site.links.steam}>playing too many games</a>
+          .
         </p>
       </div>
 
       {notes.length > 0 ? (
         <Section label="Notes">
           {/* Named by subject, so the list reads as a set of topics rather than
-            * a set of articles. The same list is the whole of /notes. */}
+           * a set of articles. The same list is the whole of /notes. */}
           <TitleList
             items={notes.map((note) => ({
               href: `/notes/${note.slug}`,
@@ -91,7 +90,6 @@ export default async function HomePage() {
           </li>
         </ul>
       </Section>
-
     </Shell>
   );
 }
