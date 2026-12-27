@@ -449,6 +449,13 @@ code[data-theme*=" "] span {
    from this stylesheet. Ink on white, no interface, no link chrome.
 --------------------------------------------------------------------------- */
 
+/* Without this the margins come from whatever dialog does the printing, and
+   the CV runs to a third page on the wider defaults. Fixing them here makes
+   the PDF the same two pages wherever it is produced. */
+@page {
+  margin: 10mm 12mm;
+}
+
 @media print {
   :root {
     --paper: #ffffff;
@@ -462,7 +469,37 @@ code[data-theme*=" "] span {
 
   body {
     font-size: 10.5pt;
-    line-height: 1.45;
+    line-height: 1.38;
+  }
+
+  /* Two sides of A4 is the brief, so print runs tighter than the screen:
+     less air above each role, and the gap before the first section closed up.
+     Changing only these keeps the screen layout intact. */
+
+  /* A CV on paper leads with the name. On screen the name is the small way
+     back and "CV" is the page's heading, which is right for a web page and
+     backwards for a document: here the name becomes the title and the "CV"
+     heading drops out, since a CV does not need to announce itself. */
+  .cv-print-name {
+    margin-bottom: 0.35rem;
+    font-size: 1.625rem;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .cv-head a[href="/"] {
+    display: none;
+  }
+
+  .cv-head h1 {
+    display: none;
+  }
+
+  /* The contact line above carries these, and an href does not survive on
+     paper, so the section itself would print as three bare words. */
+  h2#elsewhere,
+  h2#elsewhere + p {
+    display: none;
   }
 
   main {
@@ -481,15 +518,20 @@ code[data-theme*=" "] span {
 
   .prose {
     max-width: none;
+    margin-top: 1rem;
+  }
+
+  .prose p {
+    margin-top: 0.7rem;
   }
 
   .prose h2 {
-    margin-top: 1.6em;
+    margin-top: 1.1em;
     margin-bottom: -0.6em;
   }
 
   .prose h3 {
-    margin-top: 1.1em;
+    margin-top: 0.8em;
     margin-bottom: -0.7em;
   }
 

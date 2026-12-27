@@ -3,16 +3,27 @@ import { formatDate, getPage } from "./content";
 import { site } from "./site";
 
 /**
- * The CV exists in two cuts of the same nine years. They are not different
+ * The CV is written in cuts of the same nine years. They are not different
  * claims about the career: they are different answers to "what is this person
  * for", because a hiring manager reading for a lead and one reading for a
  * senior engineer are looking for opposite evidence in the same history.
  *
- * Everything that differs between the two lives here, the way lib/collections.ts
+ * Only the engineering cut is published. The leadership cut is kept out of the
+ * repository under .local/cv-leadership/, which git ignores and Next does not
+ * build: its page, its Markdown route, its MDX and its PDF are all there, at
+ * the paths they would occupy here. That directory's README says how to put it
+ * back; the tab strip at the top of the page returns on its own once this list
+ * holds more than one cut.
+ *
+ * Everything that differs between cuts lives here, the way lib/collections.ts
  * holds everything that differs between blog and notes.
  */
 export type CvVariant = {
-  /** The file under content/pages, and the key the loader looks it up by. */
+  /**
+   * The file under content/pages, and the key the loader looks it up by.
+   * "cv-leadership" stays in the union so the unpublished cut still type-checks
+   * when it is copied back in.
+   */
   slug: "cv-engineer" | "cv-leadership";
   /** Where the page is served. The engineering cut keeps the bare /cv. */
   path: string;
@@ -49,16 +60,6 @@ export const cvVariants = {
     markdown: "/cv.md",
     markdownFile: "michael-parkadze-cv.md",
     switchLabel: "Engineering",
-  },
-  /** Fewer tools, more team. Scope, hiring, delivery. */
-  leadership: {
-    slug: "cv-leadership",
-    path: "/cv/leadership",
-    metaTitle: "Leadership CV",
-    pdf: "/michael-parkadze-cv-leadership.pdf",
-    markdown: "/cv/leadership.md",
-    markdownFile: "michael-parkadze-cv-leadership.md",
-    switchLabel: "Leadership",
   },
 } as const satisfies Record<string, CvVariant>;
 

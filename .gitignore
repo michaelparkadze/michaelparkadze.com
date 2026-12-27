@@ -31,3 +31,6 @@ yarn-error.log*
 
 # claude code worktrees, which are their own git repositories
 .claude/worktrees/
+
+# the leadership CV, kept locally rather than published
+.local/

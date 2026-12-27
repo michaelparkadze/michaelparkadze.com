@@ -3,12 +3,14 @@ import { notFound } from "next/navigation";
 import { PageTop, Shell } from "@/components/shell";
 import { formatDate, getPage } from "@/lib/content";
 import { type CvVariant, cvVariantList } from "@/lib/cv";
+import { site } from "@/lib/site";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { CvCopyMarkdown } from "@/components/cv-copy-markdown";
 import { renderMdx } from "@/lib/mdx";
 
 /**
@@ -52,23 +54,25 @@ function CvDownload({ variant }: { variant: CvVariant }) {
           }
         >
           Markdown
-          <span className="text-[0.8125rem] text-ink-subtle">To paste</span>
+          <span className="text-[0.8125rem] text-ink-subtle">To keep</span>
         </DropdownMenuItem>
+        <CvCopyMarkdown href={variant.markdown} />
       </DropdownMenuContent>
     </DropdownMenu>
   );
 }
 
 /**
- * The switch between the two cuts, as tabs rather than a sentence: a reader
- * who does not already know there are two versions will not find out from a
- * line of prose, and the whole point of writing it twice is that they choose.
+ * The switch between the cuts, as tabs rather than a sentence: a reader who
+ * does not already know there is more than one version will not find out from
+ * a line of prose, and the whole point of writing it twice is that they choose.
  *
- * Still two URLs and two plain links, so it survives a reload and works with
- * JavaScript off. Both tabs are always drawn, in the same order, hard against
- * the right edge of the column: the strip does not move or change width when
- * you switch, so the page does not shift under the reader. The current cut is
- * the one in full ink with the heavier underline; the other is muted.
+ * Only drawn when there is something to switch between, so a single published
+ * cut shows no tabs at all. One URL and one plain link per cut, so it survives
+ * a reload and works with JavaScript off. Every tab is always drawn, in the
+ * same order: the strip does not move or change width when you switch, so the
+ * page does not shift under the reader. The current cut is the one in full ink
+ * with the heavier underline; the others are muted.
  */
 function CvSwitch({ current }: { current: CvVariant }) {
   return (
@@ -96,6 +100,11 @@ function CvSwitch({ current }: { current: CvVariant }) {
   );
 }
 
+/** A URL as a CV prints it: no scheme, no www., no trailing slash. */
+function bare(url: string) {
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+}
+
 /**
  * One CV page. Both cuts render through here, so the only difference between
  * /cv and /cv/leadership is which Markdown file is read and which PDF is
@@ -110,15 +119,46 @@ export async function CvPage({ variant }: { variant: CvVariant }) {
 
   const content = await renderMdx(page.body);
 
+  // Nothing to switch between when only one cut is published.
+  const hasSwitch = cvVariantList.length > 1;
+
   return (
     <Shell>
-      <PageTop title={page.title} lede={page.summary || undefined} />
+      {/* The document title on paper. PageTop's name is the link home, and a
+        * relative href becomes a clickable annotation pointing at whatever
+        * origin did the printing, so in print that link is hidden and this
+        * plain heading stands in for it. On screen this is not rendered. */}
+      <p className="cv-print-name hidden print:block">{site.name}</p>
 
-      {/* One row: what you can take away on the left, which cut you are
-        * reading on the right. Both are print:hidden, so a printed CV does not
-        * advertise that a second version of itself exists. */}
-      <div className="mt-6 flex items-baseline justify-between text-[0.9375rem] print:hidden">
-        <CvSwitch current={variant} />
+      {/* Wrapped so print can restyle it: on paper a CV leads with the name,
+        * so `.cv-head` hides the link home and the page's own "CV" heading,
+        * leaving the summary under the name. On screen nothing changes. */}
+      <div className="cv-head">
+        <PageTop title={page.title} lede={page.summary || undefined} />
+      </div>
+
+      {/* Print only. A printed CV needs the contact details on it, which is
+        * why "Elsewhere" is hidden in print: its link text reads as three bare
+        * words once print strips the underline. Here the text is the address
+        * itself, so it survives on paper and stays clickable in a PDF, where
+        * the href is kept as a link annotation. */}
+      <p className="hidden text-[0.875rem] text-ink-muted print:mt-2 print:block">
+        <a href={`mailto:${site.email}`}>{site.email}</a> &middot; {site.location}{" "}
+        &middot; <a href={site.links.github}>{bare(site.links.github)}</a>{" "}
+        &middot; <a href={site.links.linkedin}>{bare(site.links.linkedin)}</a>
+      </p>
+
+      {/* One row: which cut you are reading on the left, what you can take
+        * away on the right. Both are print:hidden, so a printed CV does not
+        * advertise that another version of itself exists. With a single cut
+        * there is nothing to switch, so the download sits alone at the right
+        * rather than sliding over to fill an empty strip. */}
+      <div
+        className={`mt-6 flex items-baseline text-[0.9375rem] print:hidden ${
+          hasSwitch ? "justify-between" : "justify-end"
+        }`}
+      >
+        {hasSwitch ? <CvSwitch current={variant} /> : null}
         <CvDownload variant={variant} />
       </div>
 
